@@ -1,168 +1,410 @@
+<!-- 1. CONFIGURACIÓN DEL DOCUMENTO -->
 <!DOCTYPE html>
+
 <html lang="es"> 
+
 <head>
+
+    <!-- 1.1. Permite mostrar correctamente letras, acentos y caracteres especiales. -->
     <meta charset="UTF-8">
+
+    <!-- 1.2. Adapta el contenido al tamaño de pantalla del dispositivo. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 1.3. Define el título que aparece en la pestaña del navegador. -->
     <title>Contactos | Velatorios IMSS N° 20</title>
+
+    <!-- 1.4. Conecta el documento con la hoja de estilos principal. -->
     <link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
+
+    <!-- 2. ENCABEZADO Y MENÚ DE NAVEGACIÓN -->
     <header class="header-fijo">
+
+        <!-- 2.1. Agrupa el nombre del sitio y los enlaces de navegación. -->
         <div class="nav-container">
+
+            <!-- 2.2. Muestra el nombre del sitio y permite regresar a la página de inicio. -->
             <div class="logo-sitio"><a href="index.html">Velatorios IMSS N° 20</a></div>
-            
-            <!-- Botón Menú Hamburguesa para Móviles -->
+
+            <!-- 2.3. BOTÓN DEL MENÚ PARA DISPOSITIVOS MÓVILES -->
+
+            <!-- 2.3.1. Permite desplegar u ocultar el menú en pantallas pequeñas. -->
             <div class="menu-toggle" id="mobile-menu-btn">
+
                 <span></span>
+
                 <span></span>
+
                 <span></span>
+
             </div>
 
+            <!-- 2.4. Contiene los enlaces para desplazarse entre las páginas del sitio. -->
             <nav class="nav-links" id="nav-menu">
+
+                <!-- 2.4.1. Enlace a la página de inicio. -->
                 <a href="index.html">Inicio</a>
+
+                <!-- 2.4.2. Enlace a la página del catálogo. -->
                 <a href="catalogo.html">Catálogo</a>
+
+                <!-- 2.4.3. Identifica la página de contactos como la sección actual. -->
                 <a href="contactos.html" class="activo">Contactos</a>
+
+                <!-- 2.4.4. Abre la encuesta de satisfacción en una pestaña nueva. -->
                 <a href="https://docs.google.com/forms/d/e/1FAIpQLSceEugnqKfxIL6vQZbELn_NdUTNOfK80LB9W4ZEGi9sZ30B_g/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="encuesta-menu-movil" title="Responder Encuesta de satisfacción" aria-label="Encuesta de satisfacción">Encuesta de satisfacción</a>
+
             </nav>
+
         </div>
+
     </header>
 
-    <!-- Contenedor del video de fondo desenfocado -->
+
+    <!-- 3. VIDEO DE FONDO -->
+
+    <!-- 3.1. Contenedor del video que funciona como fondo decorativo de la página. -->
     <div class="video-container-bg">
+
+        <!-- 3.1.1. Reproduce el video en bucle, sin sonido y adaptado a dispositivos móviles. -->
         <video id="videoFondoBlur" autoplay loop muted playsinline class="video-background-blur">
+
             <source src="MULTIMEDIA/VIDEO/VelatorioEcatepec.mp4" type="video/mp4">
+
         </video>
+
     </div>
 
-    <!-- Directorio de Promotores -->
+
+    <!-- 4. DIRECTORIO DE PROMOTORES -->
+
+    <!-- 4.1. Contenedor principal del directorio de promotores. -->
     <div id="contactos" class="seccion-contenido" style="padding-top: 100px; background-color: transparent; border: none; backdrop-filter: none;">
+
+        <!-- 4.1.1. Título que identifica la sección del directorio. -->
         <h2 class="titulo-seccion" style="color: #ffffff; text-shadow: 1px 2px 6px rgba(0,0,0,0.8);">Directorio de Promotores</h2>
-        
-        <!-- Contenedor de tarjetas individuales -->
+
+        <!-- 4.2. Contenedor que organiza las tarjetas de los promotores en una columna. -->
+        <!-- 4.2.1. Cada tarjeta incluye datos de contacto y la ubicación de la unidad médica. -->
+
         <div style="display: flex; flex-direction: column; gap: 25px; max-width: 950px; margin: 0 auto;">
-            
-            <!-- TARJETA: Ulises Vargas (HGZ 68) -->
+
+            <!-- 4.3. TARJETA DEL PROMOTOR: ULISES VARGAS (HGZ 68) -->
+
             <div class="tarjeta-promotor-boceto">
+
+                <!-- 4.3.1. Contiene los datos personales y medios de contacto del promotor. -->
                 <div class="info-promotor-lado">
+
+                    <!-- 4.3.1.1. Imagen identificativa del promotor. -->
                     <img src="MULTIMEDIA/IMAGENES/itemporal.png" alt="Icono Usuario" class="img-icono-boceto">
+
+                    <!-- 4.3.1.2. Nombre del promotor responsable de la unidad médica. -->
                     <h3 class="nombre-promotor">Ulises Vargas</h3>
+
+                    <!-- 4.3.1.3. Identifica la unidad médica, el número de servicios y su dirección. -->
                     <p class="detalle-hospital"><strong>HGZ 68</strong><br>Servicios: 21<br><span style="font-size: 0.78rem; color: #555;">Vía Morelos 68, Sta Maria Tulpetlac, 55400 Ecatepec de Morelos, Méx.</span></p>
+
+                    <!-- 4.3.1.4. Abre una conversación de WhatsApp con el promotor. Si cambia el contacto, actualizar el número de wa.me. -->
                     <a href="https://wa.me/525611881243" target="_blank" class="btn-accion">💬 WhatsApp</a>
+
                 </div>
+
+                <!-- 4.3.2. Contenedor del mapa de ubicación de la unidad médica. -->
                 <div class="mapa-promotor-lado">
+
+                    <!-- 4.3.2.1. Inserta el mapa de Google Maps correspondiente a la unidad médica. Para cambiar la ubicación, sustituir la dirección de inserción. -->
                     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3029.9953004780778!2d-99.04693582478212!3d19.569587681739332!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1f1f9d2bffd4d%3A0x308c5d085caa0c01!2sHospital%20General%20de%20Zona%20%2368!5e1!3m2!1ses!2smx!4v1793126338608!5m2!1ses!2smx" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
                 </div>
+
             </div>
 
-            <!-- TARJETA: Gabriela Hernández (HGZ 98) -->
+
+            <!-- 4.3B. TARJETA DEL PROMOTOR: ULISES VARGAS (HGZ 29) -->
+
             <div class="tarjeta-promotor-boceto">
+
+                <!-- 4.3B.1. Contiene los datos personales y medios de contacto del promotor. -->
                 <div class="info-promotor-lado">
+
+                    <!-- 4.3B.1.1. Imagen identificativa del promotor. -->
                     <img src="MULTIMEDIA/IMAGENES/itemporal.png" alt="Icono Usuario" class="img-icono-boceto">
+
+                    <!-- 4.3B.1.2. Nombre del promotor responsable de la unidad médica. -->
+                    <h3 class="nombre-promotor">Ulises Vargas</h3>
+
+                    <!-- 4.3B.1.3. Identifica la unidad médica, el número de servicios y su dirección. -->
+                    <p class="detalle-hospital"><strong>HGZ 29</strong><br>Servicios: 24<br><span style="font-size: 0.78rem; color: #555;">Av. 510 100, Pueblo de San Juan de Aragón, Gustavo A. Madero, 07950 Ciudad de México, CDMX</span></p>
+
+                    <!-- 4.3B.1.4. Abre una conversación de WhatsApp con el promotor. Si cambia el contacto, actualizar el número de wa.me. -->
+                    <a href="https://wa.me/525611881243" target="_blank" class="btn-accion">💬 WhatsApp</a>
+
+                </div>
+
+                <!-- 4.3B.2. Contenedor del mapa de ubicación de la unidad médica. -->
+                <div class="mapa-promotor-lado">
+
+                    <!-- 4.3B.2.1. Inserta el mapa de Google Maps correspondiente a la unidad médica. Para cambiar la ubicación, sustituir la dirección de inserción. -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3031.9437576950286!2d-99.0854114!3d19.465677399999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1fb886422d6f3%3A0x82e30b412a22303a!2sHOSPITAL%20GENERAL%20DE%20ZONA%20Y%20MEDICINA%20FAMILIAR%2029%20IMSS!5e1!3m2!1ses!2smx!4v1796855906829!5m2!1ses!2smx" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+                </div>
+
+            </div>
+
+
+            <!-- 4.4. TARJETA DEL PROMOTOR: GABRIELA HERNÁNDEZ (HGZ 98) -->
+
+            <div class="tarjeta-promotor-boceto">
+
+                <!-- 4.4.1. Contiene los datos personales y medios de contacto del promotor. -->
+                <div class="info-promotor-lado">
+
+                    <!-- 4.4.1.1. Imagen identificativa del promotor. -->
+                    <img src="MULTIMEDIA/IMAGENES/itemporal.png" alt="Icono Usuario" class="img-icono-boceto">
+
+                    <!-- 4.4.1.2. Nombre del promotor responsable de la unidad médica. -->
                     <h3 class="nombre-promotor">Gabriela Hernández</h3>
+
+                    <!-- 4.4.1.3. Identifica la unidad médica, el número de servicios y su dirección. -->
                     <p class="detalle-hospital"><strong>HGZ 98</strong><br>Servicios: 30<br><span style="font-size: 0.78rem; color: #555;">Blvrd Coacalco 81, Villa de las Flores, 55710 San Francisco Coacalco, Méx.</span></p>
+
+                    <!-- 4.4.1.4. Abre una conversación de WhatsApp con el promotor. Si cambia el contacto, actualizar el número de wa.me. -->
                     <a href="https://wa.me/525560740429" target="_blank" class="btn-accion">💬 WhatsApp</a>
+
                 </div>
+
+                <!-- 4.4.2. Contenedor del mapa de ubicación de la unidad médica. -->
                 <div class="mapa-promotor-lado">
+
+                    <!-- 4.4.2.1. Inserta el mapa de Google Maps correspondiente a la unidad médica. Para cambiar la ubicación, sustituir la dirección de inserción. -->
                     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3028.7082310922256!2d-99.10128632478039!3d19.637936681685833!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1f3f652c909cf%3A0x79eb87bb89d346f9!2sHospital%20General%20de%20Zona%20No.%2098!5e1!3m2!1ses!2smx!4v1793126300969!5m2!1ses!2smx" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
                 </div>
+
             </div>
 
-            <!-- TARJETA: Nayeli Chagoya (HGZ 76) -->
+
+            <!-- 4.5. TARJETA DEL PROMOTOR: NAYELI CHAGOYA (HGZ 76) -->
+
             <div class="tarjeta-promotor-boceto">
+
+                <!-- 4.5.1. Contiene los datos personales y medios de contacto del promotor. -->
                 <div class="info-promotor-lado">
+
+                    <!-- 4.5.1.1. Imagen identificativa del promotor. -->
                     <img src="MULTIMEDIA/IMAGENES/itemporal.png" alt="Icono Usuario" class="img-icono-boceto">
+
+                    <!-- 4.5.1.2. Nombre del promotor responsable de la unidad médica. -->
                     <h3 class="nombre-promotor">Nayeli Chagoya</h3>
+
+                    <!-- 4.5.1.3. Identifica la unidad médica, el número de servicios y su dirección. -->
                     <p class="detalle-hospital"><strong>HGZ 76</strong><br>Servicios: 59<br><span style="font-size: 0.78rem; color: #555;">Carr. México - Pachuca Manzana 036, Urbana Ixhuatepec, 55349 Ecatepec de Morelos, Méx.</span></p>
+
+                    <!-- 4.5.1.4. Abre una conversación de WhatsApp con el promotor. Si cambia el contacto, actualizar el número de wa.me. -->
                     <a href="https://wa.me/525521301206" target="_blank" class="btn-accion">💬 WhatsApp</a>
+
                 </div>
+
+                <!-- 4.5.2. Contenedor del mapa de ubicación de la unidad médica. -->
                 <div class="mapa-promotor-lado">
+
+                    <!-- 4.5.2.1. Inserta el mapa de Google Maps correspondiente a la unidad médica. Para cambiar la ubicación, sustituir la dirección de inserción. -->
                     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3030.8078860783767!2d-99.08480892478323!3d19.52631748177322!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1fa0ba8d7af57%3A0x917fb3dbff793f8e!2sIMSS%20Hospital%20General%20de%20Zona%20UMF%2076!5e1!3m2!1ses!2smx!4v1793126088605!5m2!1ses!2smx" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
                 </div>
+
             </div>
 
-            <!-- TARJETA: Nayeli Chagoya (HGZ 197) -->
+
+            <!-- 4.6. TARJETA DEL PROMOTOR: NAYELI CHAGOYA (HGZ 197) -->
+
             <div class="tarjeta-promotor-boceto">
+
+                <!-- 4.6.1. Contiene los datos personales y medios de contacto del promotor. -->
                 <div class="info-promotor-lado">
+
+                    <!-- 4.6.1.1. Imagen identificativa del promotor. -->
                     <img src="MULTIMEDIA/IMAGENES/itemporal.png" alt="Icono Usuario" class="img-icono-boceto">
+
+                    <!-- 4.6.1.2. Nombre del promotor responsable de la unidad médica. -->
                     <h3 class="nombre-promotor">Nayeli Chagoya</h3>
+
+                    <!-- 4.6.1.3. Identifica la unidad médica, el número de servicios y su dirección. -->
                     <p class="detalle-hospital"><strong>HGZ 197</strong><br>Servicios: 11<br><span style="font-size: 0.78rem; color: #555;">Benito Bustamante 664, Niños Heroes, 56160 Texcoco de Mora, Méx.</span></p>
+
+                    <!-- 4.6.1.4. Abre una conversación de WhatsApp con el promotor. Si cambia el contacto, actualizar el número de wa.me. -->
                     <a href="https://wa.me/525521301206" target="_blank" class="btn-accion">💬 WhatsApp</a>
+
                 </div>
+
+                <!-- 4.6.2. Contenedor del mapa de ubicación de la unidad médica. -->
                 <div class="mapa-promotor-lado">
+
+                    <!-- 4.6.2.1. Inserta el mapa de Google Maps correspondiente a la unidad médica. Para cambiar la ubicación, sustituir la dirección de inserción. -->
                     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3031.0150475506466!2d-98.89405202478352!3d19.51527138178178!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1e647fe48bb21%3A0xf6ec6089043ca5ee!2sIMSS%20Hospital%20General%20de%20Zona%20197!5e1!3m2!1ses!2smx!4v1793126158625!5m2!1ses!2smx" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
                 </div>
+
             </div>
 
-            <!-- TARJETA: Benita Andrea (HGR 196) -->
+
+            <!-- 4.7. TARJETA DEL PROMOTOR: BENITA ANDREA (HGR 196) -->
+
             <div class="tarjeta-promotor-boceto">
+
+                <!-- 4.7.1. Contiene los datos personales y medios de contacto del promotor. -->
                 <div class="info-promotor-lado">
+
+                    <!-- 4.7.1.1. Imagen identificativa del promotor. -->
                     <img src="MULTIMEDIA/IMAGENES/itemporal.png" alt="Icono Usuario" class="img-icono-boceto">
+
+                    <!-- 4.7.1.2. Nombre del promotor responsable de la unidad médica. -->
                     <h3 class="nombre-promotor">Benita Andrea</h3>
+
+                    <!-- 4.7.1.3. Identifica la unidad médica, el número de servicios y su dirección. -->
                     <p class="detalle-hospital"><strong>HGR 196</strong><br>Servicios: 63<br><span style="font-size: 0.78rem; color: #555;">Av. Central N/A, Olimpica, Cd y Puerto, 55130 Ecatepec de Morelos, Méx.</span></p>
+
+                    <!-- 4.7.1.4. Abre una conversación de WhatsApp con el promotor. Si cambia el contacto, actualizar el número de wa.me. -->
                     <a href="https://wa.me/525645507653" target="_blank" class="btn-accion">💬 WhatsApp</a>
+
                 </div>
+
+                <!-- 4.7.2. Contenedor del mapa de ubicación de la unidad médica. -->
                 <div class="mapa-promotor-lado">
+
+                    <!-- 4.7.2.1. Inserta el mapa de Google Maps correspondiente a la unidad médica. Para cambiar la ubicación, sustituir la dirección de inserción. -->
                     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3030.757922869028!2d-99.03362912478318!3d19.528980681771085!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1faa1169414b5%3A0xae5805e0dfbc0df4!2sIMSS%20Hospital%20General%20Regional%20196!5e1!3m2!1ses!2smx!4v1793126217048!5m2!1ses!2smx" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
                 </div>
+
             </div>
 
-            <!-- TARJETA: Benita Andrea (HGR 200) -->
+
+            <!-- 4.8. TARJETA DEL PROMOTOR: BENITA ANDREA (HGR 200) -->
+
             <div class="tarjeta-promotor-boceto">
+
+                <!-- 4.8.1. Contiene los datos personales y medios de contacto del promotor. -->
                 <div class="info-promotor-lado">
+
+                    <!-- 4.8.1.1. Imagen identificativa del promotor. -->
                     <img src="MULTIMEDIA/IMAGENES/itemporal.png" alt="Icono Usuario" class="img-icono-boceto">
+
+                    <!-- 4.8.1.2. Nombre del promotor responsable de la unidad médica. -->
                     <h3 class="nombre-promotor">Benita Andrea</h3>
+
+                    <!-- 4.8.1.3. Identifica la unidad médica, el número de servicios y su dirección. -->
                     <p class="detalle-hospital"><strong>HGR 200</strong><br>Servicios: 11<br><span style="font-size: 0.78rem; color: #555;">MÉX-PACHUCA KM 42+000, México 85, San Jeronimo Xonacahuacan, 55740 Sierra herrmosa, Méx.</span></p>
+
+                    <!-- 4.8.1.4. Abre una conversación de WhatsApp con el promotor. Si cambia el contacto, actualizar el número de wa.me. -->
                     <a href="https://wa.me/525645507653" target="_blank" class="btn-accion">💬 WhatsApp</a>
+
                 </div>
+
+                <!-- 4.8.2. Contenedor del mapa de ubicación de la unidad médica. -->
                 <div class="mapa-promotor-lado">
+
+                    <!-- 4.8.2.1. Inserta el mapa de Google Maps correspondiente a la unidad médica. Para cambiar la ubicación, sustituir la dirección de inserción. -->
                     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3026.7229777538664!2d-98.97573352477765!3d19.74291658160375!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d192decf1ddaab%3A0xe75f0184adb275ef!2sIMSS%20Hospital%20General%20Regional%20No.%20200%20Tec%C3%A1mac!5e1!3m2!1ses!2smx!4v1793126275189!5m2!1ses!2smx" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
                 </div>
+
             </div>
 
         </div>
+
     </div>
 
-    <!-- Vínculo a Encuesta de satisfacción -->
-        <div class="encuesta-flotante-wrapper">
-            <a 
-                href="https://docs.google.com/forms/d/e/1FAIpQLSceEugnqKfxIL6vQZbELn_NdUTNOfK80LB9W4ZEGi9sZ30B_g/viewform?usp=publish-editor" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                class="circulo-encuesta" 
-                title="Responder Encuesta de satisfacción"
-                aria-label="Encuesta de satisfacción">?</a>
-            <span class="subtexto-encuesta">Encuesta de <br> satisfacción</span>
-        </div>
 
-    <!-- PIE DE PÁGINA -->
-        <footer class="footer-disclaimer" style="background-color: rgba(188, 149, 91, 0.95); padding: 30px 20px 20px 20px; border-top: 1px solid rgba(255, 255, 255, 0.2); position: relative; z-index: 10;">
-            <div style="text-align: center; width: 100%; max-width: 900px; margin: 0 auto 20px auto;">
-                
-                <!-- TELÉFONOS EN LÍNEA HORIZONTAL -->
-                <p style="font-weight: bold; color: #ffffff; margin-bottom: 8px; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px;">TELÉFONOS</p>
-                <div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 25px; font-size: 0.95rem; color: #ffffff; font-weight: 500;">
-                    <span>|</span>
-                    <div class="elemento-copiable" data-valor="55 57 91 48 44" title="Haz clic para copiar" style="cursor: pointer;"><span class="texto-a-copiar">55 57 91 48 44</span></div>
-                    <span>|</span>
-                    <div class="elemento-copiable" data-valor="55 57 88 52 62" title="Haz clic para copiar" style="cursor: pointer;"><span class="texto-a-copiar">55 57 88 52 62</span></div>
-                    <span>|</span>
-                    <div class="elemento-copiable" data-valor="55 57 91 37 78" title="Haz clic para copiar" style="cursor: pointer;"><span class="texto-a-copiar">55 57 91 37 78</span></div>
-                    <span>|</span>
-                    <div class="elemento-copiable" data-valor="55 56 99 52 95" title="Haz clic para copiar" style="cursor: pointer;"><span class="texto-a-copiar">55 56 99 52 95</span></div>
-                    <span>|</span>
-                </div>
-                
-                <!-- CORREO ABAJO -->
-                <p style="font-weight: bold; color: #ffffff; margin-bottom: 5px; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px;">CORREO</p>
-                <div class="elemento-copiable" data-valor="vel.imss20@gmail.com" title="Haz clic para copiar correo" style="display: inline-block; cursor: pointer;">
-                    <p class="texto-a-copiar" style="color: #ffffff; font-size: 0.95rem; text-align: center; margin: 0; font-weight: 500;">vel.imss20@gmail.com</p>
-                </div>
+    <!-- 5. ACCESO FLOTANTE A LA ENCUESTA DE SATISFACCIÓN -->
+
+    <!-- 5.1. Agrupa el botón flotante y el texto que identifica la encuesta. -->
+    <div class="encuesta-flotante-wrapper">
+
+        <!-- 5.1.1. Abre el formulario de satisfacción en una pestaña nueva. -->
+        <a 
+            href="https://docs.google.com/forms/d/e/1FAIpQLSceEugnqKfxIL6vQZbELn_NdUTNOfK80LB9W4ZEGi9sZ30B_g/viewform?usp=publish-editor" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="circulo-encuesta" 
+            title="Responder Encuesta de satisfacción"
+            aria-label="Encuesta de satisfacción">?</a>
+
+        <!-- 5.1.2. Muestra el texto descriptivo que acompaña al botón. -->
+        <span class="subtexto-encuesta">Encuesta de <br> satisfacción</span>
+
+    </div>
+
+
+    <!-- 6. PIE DE PÁGINA: INFORMACIÓN DE CONTACTO Y AVISO -->
+
+    <!-- 6.1. Contenedor principal del pie de página y sus estilos de presentación. -->
+    <footer class="footer-disclaimer" style="background-color: rgba(188, 149, 91, 0.95); padding: 30px 20px 20px 20px; border-top: 1px solid rgba(255, 255, 255, 0.2); position: relative; z-index: 10;">
+
+        <div style="text-align: center; width: 100%; max-width: 900px; margin: 0 auto 20px auto;">
+
+            <!-- 6.2. INFORMACIÓN TELEFÓNICA -->
+
+            <!-- 6.2.1. Título que identifica la sección de números telefónicos. -->
+            <p style="font-weight: bold; color: #ffffff; margin-bottom: 8px; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px;">TELÉFONOS</p>
+
+            <!-- 6.2.2. Organiza los números telefónicos en una fila adaptable al espacio disponible. -->
+            <div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 25px; font-size: 0.95rem; color: #ffffff; font-weight: 500;">
+
+                <span>|</span>
+
+                <!-- 6.2.2.1. Número telefónico que puede copiarse al hacer clic. -->
+                <div class="elemento-copiable" data-valor="55 57 91 48 44" title="Haz clic para copiar" style="cursor: pointer;"><span class="texto-a-copiar">55 57 91 48 44</span></div>
+
+                <span>|</span>
+
+                <!-- 6.2.2.2. Número telefónico que puede copiarse al hacer clic. -->
+                <div class="elemento-copiable" data-valor="55 57 88 52 62" title="Haz clic para copiar" style="cursor: pointer;"><span class="texto-a-copiar">55 57 88 52 62</span></div>
+
+                <span>|</span>
+
+                <!-- 6.2.2.3. Número telefónico que puede copiarse al hacer clic. -->
+                <div class="elemento-copiable" data-valor="55 57 91 37 78" title="Haz clic para copiar" style="cursor: pointer;"><span class="texto-a-copiar">55 57 91 37 78</span></div>
+
+                <span>|</span>
+
+                <!-- 6.2.2.4. Número telefónico que puede copiarse al hacer clic. -->
+                <div class="elemento-copiable" data-valor="55 56 99 52 95" title="Haz clic para copiar" style="cursor: pointer;"><span class="texto-a-copiar">55 56 99 52 95</span></div>
+
+                <span>|</span>
 
             </div>
-            
-            <p style="font-size: 0.82rem; color: #ffffff; max-width: 850px; margin: 0 auto; line-height: 1.4; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 15px;">Proyecto académico y propuesta de desarrollo para prácticas profesionales. No constituye un sitio oficial del Instituto Mexicano del Seguro Social.</p>
-        </footer>
 
+            <!-- 6.3. INFORMACIÓN DE CORREO ELECTRÓNICO -->
+
+            <!-- 6.3.1. Título que identifica la sección del correo electrónico. -->
+            <p style="font-weight: bold; color: #ffffff; margin-bottom: 5px; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px;">CORREO</p>
+
+            <!-- 6.3.2. Permite copiar la dirección de correo al hacer clic. Si cambia, actualizar data-valor y el texto visible. -->
+            <div class="elemento-copiable" data-valor="vel.imss20@gmail.com" title="Haz clic para copiar correo" style="display: inline-block; cursor: pointer;">
+
+                <p class="texto-a-copiar" style="color: #ffffff; font-size: 0.95rem; text-align: center; margin: 0; font-weight: 500;">vel.imss20@gmail.com</p>
+
+            </div>
+
+        </div>
+
+        <!-- 6.4. Aviso que aclara el carácter académico del proyecto y que no es un sitio oficial del IMSS. -->
+        <p style="font-size: 0.82rem; color: #ffffff; max-width: 850px; margin: 0 auto; line-height: 1.4; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 15px;">Proyecto académico y propuesta de desarrollo para prácticas profesionales. No constituye un sitio oficial del Instituto Mexicano del Seguro Social.</p>
+
+    </footer>
+
+
+    <!-- 7. CONEXIÓN CON EL ARCHIVO JAVASCRIPT -->
+
+    <!-- 7.1. Carga main.js, que contiene las funciones interactivas de la página. -->
     <script src="main.js"></script>
+
 </body>
+
 </html>

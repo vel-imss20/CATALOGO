@@ -1,487 +1,545 @@
 /* ======================================================== */
 /* RESET Y AJUSTES GENERALES */
 /* ======================================================== */
+/* Selector: * */
 * { 
-    margin: 0; 
-    padding: 0; 
-    box-sizing: border-box; 
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+    margin: 0;  /* margen exterior */
+    padding: 0;  /* espacio interior */
+    box-sizing: border-box;  /* cálculo de dimensiones */
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;  /* tipo de letra */
 }
 
+/* Selector: html */
 html, body {
-    min-height: 100vh;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    overflow-x: hidden;
+    min-height: 100vh; /* altura mínima */
+    margin: 0; /* margen exterior */
+    padding: 0; /* espacio interior */
+    display: flex; /* visualización */
+    flex-direction: column; /* dirección de los elementos */
+    width: 100%; /* ancho */
+    overflow-x: hidden; /* desbordamiento horizontal */
 }
 
+/* Selector: body */
 body {
-    background-color: transparent; 
+    background-color: transparent;  /* color de fondo */
 }
 
 /* ENCABEZADO FIJO Y MENÚ */
+/* Selector: .header-fijo */
 .header-fijo { 
-    position: fixed; 
-    top: 0; 
-    left: 0; 
-    width: 100%; 
-    display: flex; 
-    justify-content: center; 
-    padding: 15px 5%; 
-    background-color: rgba(0, 101, 86, 0.95); 
-    backdrop-filter: blur(10px); 
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1); 
-    z-index: 100; 
+    position: fixed;  /* posicionamiento */
+    top: 0;  /* distancia superior */
+    left: 0;  /* distancia izquierda */
+    width: 100%;  /* ancho */
+    display: flex;  /* visualización */
+    justify-content: center;  /* alineación principal */
+    padding: 15px 5%;  /* espacio interior */
+    background-color: rgba(0, 101, 86, 0.95);  /* color de fondo */
+    backdrop-filter: blur(10px);  /* filtro del fondo */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);  /* borde inferior */
+    z-index: 100;  /* orden de superposición */
 }
 
+/* Selector: .nav-container */
 .nav-container { 
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center; 
-    width: 100%; 
-    max-width: 1200px; 
+    display: flex;  /* visualización */
+    justify-content: space-between;  /* alineación principal */
+    align-items: center;  /* alineación transversal */
+    width: 100%;  /* ancho */
+    max-width: 1200px;  /* ancho máximo */
 }
 
+/* Selector: .logo-sitio a */
 .logo-sitio a { 
-    color: white; 
-    font-size: 1.5rem; 
-    font-weight: bold; 
-    text-decoration: none; 
-    letter-spacing: 1px; 
-    transition: color 0.3s; 
+    color: white;  /* color de texto */
+    font-size: 1.5rem;  /* tamaño de letra */
+    font-weight: bold;  /* grosor */
+    text-decoration: none;  /* decoración del texto */
+    letter-spacing: 1px;  /* espaciado entre letras */
+    transition: color 0.3s;  /* transición */
 }
 
+/* Selector: .logo-sitio a:hover */
 .logo-sitio a:hover { 
-    color: #bc955b; 
+    color: #bc955b;  /* color de texto */
 }
 
+/* Selector: .nav-links */
 .nav-links { 
-    display: flex; 
-    gap: 25px; 
-    align-items: center; 
+    display: flex;  /* visualización */
+    gap: 25px;  /* separación entre elementos */
+    align-items: center;  /* alineación transversal */
 }
 
+/* Selector: .nav-links a */
 .nav-links a { 
-    color: #ddd; 
-    text-decoration: none; 
-    font-size: 1.1rem; 
-    font-weight: 500; 
-    transition: color 0.3s; 
+    color: #ddd;  /* color de texto */
+    text-decoration: none;  /* decoración del texto */
+    font-size: 1.1rem;  /* tamaño de letra */
+    font-weight: 500;  /* grosor */
+    transition: color 0.3s;  /* transición */
 }
 
+/* Selector: .nav-links a:hover */
 .nav-links a:hover, .nav-links a.activo { 
-    color: #bc955b; 
+    color: #bc955b;  /* color de texto */
 }
 
 /* BOTÓN MENÚ HAMBURGUESA (MÓVIL) */
+/* Selector: .menu-toggle */
 .menu-toggle {
-    display: none;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 28px;
-    height: 21px;
-    cursor: pointer;
-    z-index: 101;
+    display: none; /* visualización */
+    flex-direction: column; /* dirección de los elementos */
+    justify-content: space-between; /* alineación principal */
+    width: 28px; /* ancho */
+    height: 21px; /* altura */
+    cursor: pointer; /* tipo de cursor */
+    z-index: 101; /* orden de superposición */
 }
 
+/* Selector: .menu-toggle span */
 .menu-toggle span {
-    display: block;
-    height: 3px;
-    width: 100%;
-    background-color: #ffffff;
-    border-radius: 3px;
-    transition: all 0.3s ease-in-out;
+    display: block; /* visualización */
+    height: 3px; /* altura */
+    width: 100%; /* ancho */
+    background-color: #ffffff; /* color de fondo */
+    border-radius: 3px; /* redondeo de esquinas */
+    transition: all 0.3s ease-in-out; /* transición */
 }
 
+/* Selector: .menu-toggle.active span:nth-child(1) */
 .menu-toggle.active span:nth-child(1) {
-    transform: translateY(9px) rotate(45deg);
+    transform: translateY(9px) rotate(45deg); /* transformación */
 }
 
+/* Selector: .menu-toggle.active span:nth-child(2) */
 .menu-toggle.active span:nth-child(2) {
-    opacity: 0;
+    opacity: 0; /* transparencia */
 }
 
+/* Selector: .menu-toggle.active span:nth-child(3) */
 .menu-toggle.active span:nth-child(3) {
-    transform: translateY(-9px) rotate(-45deg);
+    transform: translateY(-9px) rotate(-45deg); /* transformación */
 }
 
 /* VIDEO Y FONDOS */
+/* Selector: .video-container-bg */
 .video-container-bg {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    z-index: -2;
-    overflow: hidden;
-    pointer-events: none;
-    background-color: #000000;
+    position: fixed; /* posicionamiento */
+    top: 0; /* distancia superior */
+    left: 0; /* distancia izquierda */
+    width: 100%; /* ancho */
+    height: 100vh; /* altura */
+    z-index: -2; /* orden de superposición */
+    overflow: hidden; /* desbordamiento */
+    pointer-events: none; /* eventos del puntero */
+    background-color: #000000; /* color de fondo */
 }
 
+/* Selector: .video-background-blur */
 .video-background-blur {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(1.25);
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: blur(25px) brightness(0.5);
-    z-index: 1;
-    pointer-events: none;
+    position: absolute; /* posicionamiento */
+    top: 50%; /* distancia superior */
+    left: 50%; /* distancia izquierda */
+    transform: translate(-50%, -50%) scale(1.25); /* transformación */
+    width: 100%; /* ancho */
+    height: 100%; /* altura */
+    object-fit: cover; /* ajuste de imagen */
+    filter: blur(25px) brightness(0.5); /* filtro visual */
+    z-index: 1; /* orden de superposición */
+    pointer-events: none; /* eventos del puntero */
 }
 
+/* Selector: .video-background */
 .video-background { 
-    position: absolute; 
-    top: 50%; 
-    left: 50%; 
-    transform: translate(-50%, -50%); 
-    width: 100%; 
-    height: 100vh; 
-    object-fit: contain !important; /* Muestra el video completo sin recortes en ambas versiones */
-    z-index: 2; 
-    pointer-events: none; 
+    position: absolute;  /* posicionamiento */
+    top: 50%;  /* distancia superior */
+    left: 50%;  /* distancia izquierda */
+    transform: translate(-50%, -50%);  /* transformación */
+    width: 100%;  /* ancho */
+    height: 100vh;  /* altura */
+    object-fit: contain !important;  /* ajuste de imagen */
+    /* Explicación de object-fit: Determina cómo se ajusta una imagen o video dentro de sus dimensiones; contain conserva todo el contenido y cover llena el espacio pudiendo recortar. !important fuerza esta declaración frente a otras reglas normales que entren en conflicto. muestra el contenido completo sin recortarlo, aunque puede dejar espacios libres. */
+    z-index: 2;  /* orden de superposición */
+    pointer-events: none;  /* eventos del puntero */
 }
 
+/* Selector: .overlay */
 .overlay { 
-    position: fixed; 
-    top: 0; 
-    left: 0; 
-    width: 100%; 
-    height: 100vh; 
-    background: rgba(0, 0, 0, 0.4); 
-    z-index: -1; 
-    pointer-events: none; 
+    position: fixed;  /* posicionamiento */
+    top: 0;  /* distancia superior */
+    left: 0;  /* distancia izquierda */
+    width: 100%;  /* ancho */
+    height: 100vh;  /* altura */
+    background: rgba(0, 0, 0, 0.4);  /* fondo */
+    z-index: -1;  /* orden de superposición */
+    pointer-events: none;  /* eventos del puntero */
 }
 
 /* SECCIONES Y CONTENIDOS */
+/* Selector: .hero-section */
 .hero-section { 
-    position: relative; 
-    height: 100vh; 
-    overflow: hidden;
-    display: flex; 
-    flex-direction: column; 
-    justify-content: flex-end;
-    padding-bottom: 132px;
+    position: relative;  /* posicionamiento */
+    height: 100vh;  /* altura */
+    overflow: hidden; /* desbordamiento */
+    display: flex;  /* visualización */
+    flex-direction: column;  /* dirección de los elementos */
+    justify-content: flex-end; /* alineación principal */
+    padding-bottom: 132px; /* espacio interior inferior */
 }
 
+/* Selector: .contenido-central */
 .contenido-central { 
-    display: flex; 
-    flex-direction: column; 
-    justify-content: center; 
-    padding: 0 8%;
-    margin-bottom: 12px;
+    display: flex;  /* visualización */
+    flex-direction: column;  /* dirección de los elementos */
+    justify-content: center;  /* alineación principal */
+    padding: 0 8%; /* espacio interior */
+    margin-bottom: 12px; /* margen inferior */
 }
 
+/* Selector: .contenido-central h1 */
 .contenido-central h1 { 
-    font-size: 3rem; 
-    font-weight: 600; 
-    letter-spacing: 1.5px; 
-    line-height: 1.12; 
-    max-width: 620px;
-    margin-bottom: 12px; 
-    text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.9); 
+    font-size: 3rem;  /* tamaño de letra */
+    font-weight: 600;  /* grosor */
+    letter-spacing: 1.5px;  /* espaciado entre letras */
+    line-height: 1.12;  /* altura de línea */
+    max-width: 620px; /* ancho máximo */
+    margin-bottom: 12px;  /* margen inferior */
+    text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.9);  /* sombra del texto */
 }
 
+/* Selector: .contenido-central p */
 .contenido-central p { 
-    font-size: 1.3rem; 
-    color: #ffffff; 
-    text-shadow: 1px 2px 6px rgba(0, 0, 0, 0.9); 
+    font-size: 1.3rem;  /* tamaño de letra */
+    color: #ffffff;  /* color de texto */
+    text-shadow: 1px 2px 6px rgba(0, 0, 0, 0.9);  /* sombra del texto */
 }
 
+/* Selector: .seccion-contenido */
 .seccion-contenido { 
-    padding: 80px 8%; 
-    background-color: rgba(255, 255, 255, 0.9); 
-    backdrop-filter: blur(10px); 
-    border-top: 1px solid rgba(0, 0, 0, 0.1); 
-    position: relative; 
-    z-index: 1; 
+    padding: 80px 8%;  /* espacio interior */
+    background-color: rgba(255, 255, 255, 0.9);  /* color de fondo */
+    backdrop-filter: blur(10px);  /* filtro del fondo */
+    border-top: 1px solid rgba(0, 0, 0, 0.1);  /* borde superior */
+    position: relative;  /* posicionamiento */
+    z-index: 1;  /* orden de superposición */
 }
 
+/* Selector: .titulo-seccion */
 .titulo-seccion { 
-    font-size: 2.5rem; 
-    margin-bottom: 40px; 
-    text-align: center; 
-    color: #006556; 
+    font-size: 2.5rem;  /* tamaño de letra */
+    margin-bottom: 40px;  /* margen inferior */
+    text-align: center;  /* alineación del texto */
+    color: #006556;  /* color de texto */
 }
 
+/* Selector: .contenedor-catalogo */
 .contenedor-catalogo {
-    flex: 1;
-    width: 100%;
-    max-width: 1250px;
-    margin: 0 auto;
-    padding-top: 100px;
-    padding-left: 1rem;
-    padding-right: 1rem;
-    padding-bottom: 40px;
+    flex: 1; /* configuración flexible */
+    width: 100%; /* ancho */
+    max-width: 1250px; /* ancho máximo */
+    margin: 0 auto; /* margen exterior */
+    padding-top: 100px; /* espacio interior superior */
+    padding-left: 1rem; /* espacio interior izquierdo */
+    padding-right: 1rem; /* espacio interior derecho */
+    padding-bottom: 40px; /* espacio interior inferior */
 }
 
 /* TARJETAS GENERALES */
+/* Selector: .grid-tarjetas */
 .grid-tarjetas { 
-    display: grid; 
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
-    gap: 30px; 
-    justify-content: center; 
-    margin-bottom: 40px; 
+    display: grid;  /* visualización */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));  /* columnas de la cuadrícula */
+    gap: 30px;  /* separación entre elementos */
+    justify-content: center;  /* alineación principal */
+    margin-bottom: 40px;  /* margen inferior */
 }
 
+/* Selector: .tarjeta-centrada */
 .tarjeta-centrada { 
-    max-width: 450px; 
-    margin: 0 auto 40px auto; 
+    max-width: 450px;  /* ancho máximo */
+    margin: 0 auto 40px auto;  /* margen exterior */
 }
 
+/* Selector: .tarjeta */
 .tarjeta { 
-    background: rgba(255, 255, 255, 0.95); 
-    padding: 20px 15px; 
-    border-radius: 12px; 
-    border: 1px solid rgba(0, 0, 0, 0.1); 
-    text-align: center; 
-    transition: transform 0.3s, background 0.3s; 
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 420px; 
+    background: rgba(255, 255, 255, 0.95);  /* fondo */
+    padding: 20px 15px;  /* espacio interior */
+    border-radius: 12px;  /* redondeo de esquinas */
+    border: 1px solid rgba(0, 0, 0, 0.1);  /* borde */
+    text-align: center;  /* alineación del texto */
+    transition: transform 0.3s, background 0.3s;  /* transición */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* sombra del elemento */
+    display: flex; /* visualización */
+    flex-direction: column; /* dirección de los elementos */
+    justify-content: space-between; /* alineación principal */
+    min-height: 420px;  /* altura mínima */
 }
 
+/* Selector: .tarjeta:hover */
 .tarjeta:hover { 
-    transform: translateY(-5px); 
-    background: rgba(255, 255, 255, 1); 
+    transform: translateY(-5px);  /* transformación */
+    background: rgba(255, 255, 255, 1);  /* fondo */
 }
 
+/* Selector: .tarjeta h3 */
 .tarjeta h3 { 
-    font-size: 1.2rem; 
-    margin-bottom: 8px; 
-    color: #006556; 
+    font-size: 1.2rem;  /* tamaño de letra */
+    margin-bottom: 8px;  /* margen inferior */
+    color: #006556;  /* color de texto */
 }
 
+/* Selector: .tarjeta p */
 .tarjeta p { 
-    font-size: 0.9rem; 
-    margin-bottom: 12px; 
-    line-height: 1.4; 
-    color: #333333; 
+    font-size: 0.9rem;  /* tamaño de letra */
+    margin-bottom: 12px;  /* margen inferior */
+    line-height: 1.4;  /* altura de línea */
+    color: #333333;  /* color de texto */
 }
 
+/* Selector: .info-asesoria */
 .info-asesoria { 
-    color: #006556 !important; 
-    font-weight: 600; 
-    font-size: 0.85rem !important; 
+    color: #006556 !important;  /* color de texto */
+    font-weight: 600;  /* grosor */
+    font-size: 0.85rem !important;  /* tamaño de letra */
 }
 
+/* Selector: .btn-accion */
 .btn-accion { 
-    display: inline-block; 
-    padding: 8px 18px; 
-    background-color: #25D366; 
-    color: white; 
-    text-decoration: none; 
-    border-radius: 5px; 
-    font-weight: bold; 
-    font-size: 0.9rem;
-    transition: background 0.3s; 
+    display: inline-block;  /* visualización */
+    padding: 8px 18px;  /* espacio interior */
+    background-color: #25D366;  /* color de fondo */
+    color: white;  /* color de texto */
+    text-decoration: none;  /* decoración del texto */
+    border-radius: 5px;  /* redondeo de esquinas */
+    font-weight: bold;  /* grosor */
+    font-size: 0.9rem; /* tamaño de letra */
+    transition: background 0.3s;  /* transición */
 }
 
+/* Selector: .btn-accion:hover */
 .btn-accion:hover { 
-    background-color: #1EBE53; 
+    background-color: #1EBE53;  /* color de fondo */
 }
 
 /* CONTACTOS */
+/* Selector: #contactos .grid-tarjetas */
 #contactos .grid-tarjetas { 
-    grid-template-columns: repeat(2, 1fr); 
-    max-width: 800px; 
-    margin: 0 auto; 
+    grid-template-columns: repeat(2, 1fr);  /* columnas de la cuadrícula */
+    max-width: 800px;  /* ancho máximo */
+    margin: 0 auto;  /* margen exterior */
 }
 
+/* Selector: .contenedor-imagenes-promotor */
 .contenedor-imagenes-promotor { 
-    position: relative; 
-    width: 100%; 
-    height: 100px; 
-    margin-bottom: 40px; 
-    display: flex; 
-    justify-content: center; 
+    position: relative;  /* posicionamiento */
+    width: 100%;  /* ancho */
+    height: 100px;  /* altura */
+    margin-bottom: 40px;  /* margen inferior */
+    display: flex;  /* visualización */
+    justify-content: center;  /* alineación principal */
 }
 
+/* Selector: .img-hospital */
 .img-hospital { 
-    height: 100%; 
-    width: auto; 
-    max-width: 100%; 
-    object-fit: contain; 
+    height: 100%;  /* altura */
+    width: auto;  /* ancho */
+    max-width: 100%;  /* ancho máximo */
+    object-fit: contain;  /* ajuste de imagen */
 }
 
+/* Selector: .img-icono */
 .img-icono { 
-    position: absolute; 
-    bottom: -25px; 
-    left: 50%; 
-    transform: translateX(-50%); 
-    width: 65px; 
-    height: 65px; 
-    object-fit: contain; 
+    position: absolute;  /* posicionamiento */
+    bottom: -25px;  /* distancia inferior */
+    left: 50%;  /* distancia izquierda */
+    transform: translateX(-50%);  /* transformación */
+    width: 65px;  /* ancho */
+    height: 65px;  /* altura */
+    object-fit: contain;  /* ajuste de imagen */
 }
 
 /* FILTROS DE CATÁLOGO Y CARRUSELES */
+/* Selector: .filtros-macro */
 .filtros-macro { 
-    display: flex; 
-    justify-content: center; 
-    gap: 15px; 
-    margin-bottom: 35px; 
-    flex-wrap: wrap; 
-    padding-top: 20px; 
+    display: flex;  /* visualización */
+    justify-content: center;  /* alineación principal */
+    gap: 15px;  /* separación entre elementos */
+    margin-bottom: 35px;  /* margen inferior */
+    flex-wrap: wrap;  /* ajuste de elementos */
+    padding-top: 20px;  /* espacio interior superior */
 }
 
+/* Selector: .btn-filtro-macro */
 .btn-filtro-macro { 
-    background: #ffffff; 
-    border: 2px solid #006556; 
-    color: #006556; 
-    padding: 10px 25px; 
-    border-radius: 30px; 
-    font-size: 1.05rem; 
-    cursor: pointer; 
-    font-weight: bold;
-    transition: all 0.3s; 
+    background: #ffffff;  /* fondo */
+    border: 2px solid #006556;  /* borde */
+    color: #006556;  /* color de texto */
+    padding: 10px 25px;  /* espacio interior */
+    border-radius: 30px;  /* redondeo de esquinas */
+    font-size: 1.05rem;  /* tamaño de letra */
+    cursor: pointer;  /* tipo de cursor */
+    font-weight: bold; /* grosor */
+    transition: all 0.3s;  /* transición */
 }
 
+/* Selector: .btn-filtro-macro:hover */
 .btn-filtro-macro:hover, .btn-filtro-macro.activo { 
-    background: #006556; 
-    color: white;
+    background: #006556;  /* fondo */
+    color: white; /* color de texto */
 }
 
+/* Selector: .macro-seccion */
 .macro-seccion { 
-    display: block; 
+    display: block;  /* visualización */
 }
 
+/* Selector: .filtros-catalogo */
 .filtros-catalogo { 
-    display: flex; 
-    justify-content: center; 
-    gap: 12px; 
-    margin-bottom: 30px; 
-    flex-wrap: wrap; 
+    display: flex;  /* visualización */
+    justify-content: center;  /* alineación principal */
+    gap: 12px;  /* separación entre elementos */
+    margin-bottom: 30px;  /* margen inferior */
+    flex-wrap: wrap;  /* ajuste de elementos */
 }
 
+/* Selector: .btn-filtro */
 .btn-filtro { 
-    background: #ffffff; 
-    border: 2px solid #006556; 
-    color: #006556; 
-    padding: 8px 20px; 
-    border-radius: 30px; 
-    cursor: pointer; 
-    font-weight: bold;
-    font-size: 0.95rem;
-    transition: all 0.3s ease; 
+    background: #ffffff;  /* fondo */
+    border: 2px solid #006556;  /* borde */
+    color: #006556;  /* color de texto */
+    padding: 8px 20px;  /* espacio interior */
+    border-radius: 30px;  /* redondeo de esquinas */
+    cursor: pointer;  /* tipo de cursor */
+    font-weight: bold; /* grosor */
+    font-size: 0.95rem; /* tamaño de letra */
+    transition: all 0.3s ease;  /* transición */
 }
 
+/* Selector: .btn-filtro:hover */
 .btn-filtro:hover, .btn-filtro.activo { 
-    background-color: #006556; 
-    color: #ffffff; 
-    border-color: #006556; 
+    background-color: #006556;  /* color de fondo */
+    color: #ffffff;  /* color de texto */
+    border-color: #006556;  /* color del borde */
 }
 
+/* Selector: .carrusel-tarjeta */
 .carrusel-tarjeta { 
-    position: relative; 
-    width: 100%; 
-    height: 220px; 
-    border-radius: 8px; 
-    overflow: hidden; 
-    margin-bottom: 5px; 
-    background: rgba(0, 0, 0, 0.05); 
+    position: relative;  /* posicionamiento */
+    width: 100%;  /* ancho */
+    height: 220px;  /* altura */
+    border-radius: 8px;  /* redondeo de esquinas */
+    overflow: hidden;  /* desbordamiento */
+    margin-bottom: 5px;  /* margen inferior */
+    background: rgba(0, 0, 0, 0.05);  /* fondo */
 }
 
+/* Selector: .carrusel-img */
 .carrusel-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; 
-    cursor: pointer;
-    transition: transform 0.25s ease-in-out, opacity 0.25s ease-in-out;
-    will-change: transform, opacity;
+    width: 100%; /* ancho */
+    height: 100%; /* altura */
+    object-fit: cover;  /* ajuste de imagen */
+    cursor: pointer; /* tipo de cursor */
+    transition: transform 0.25s ease-in-out, opacity 0.25s ease-in-out; /* transición */
+    will-change: transform, opacity; /* optimización de cambios */
 }
 
+/* Selector: .carrusel-img:hover */
 .carrusel-img:hover {
-    transform: scale(1.02);
+    transform: scale(1.02); /* transformación */
 }
 
 /* MENSAJES GUÍA */
+/* Selector: .guia-carrusel */
 .guia-carrusel {
-    text-align: center;
-    font-size: 0.8rem;
-    color: #555555;
-    margin-bottom: 15px;
-    font-style: italic;
-    font-weight: 500;
+    text-align: center; /* alineación del texto */
+    font-size: 0.8rem; /* tamaño de letra */
+    color: #555555; /* color de texto */
+    margin-bottom: 15px; /* margen inferior */
+    font-style: italic; /* estilo de letra */
+    font-weight: 500; /* grosor */
 }
 
+/* Selector: .guia-modal */
 .guia-modal {
-    position: absolute !important;
-    bottom: 25px !important;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-    color: #ffffff !important;
-    font-size: 0.85rem !important;
-    text-align: center !important;
-    z-index: 100006 !important;
-    pointer-events: none !important;
-    font-style: italic !important;
-    background: rgba(0, 0, 0, 0.75) !important;
-    padding: 8px 18px !important;
-    border-radius: 20px !important;
-    backdrop-filter: blur(4px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.25) !important;
-    white-space: nowrap !important;
-    display: block !important;
+    position: absolute !important; /* posicionamiento */
+    bottom: 25px !important; /* distancia inferior */
+    left: 50% !important; /* distancia izquierda */
+    transform: translateX(-50%) !important; /* transformación */
+    color: #ffffff !important; /* color de texto */
+    font-size: 0.85rem !important; /* tamaño de letra */
+    text-align: center !important; /* alineación del texto */
+    z-index: 100006 !important; /* orden de superposición */
+    pointer-events: none !important; /* eventos del puntero */
+    font-style: italic !important; /* estilo de letra */
+    background: rgba(0, 0, 0, 0.75) !important; /* fondo */
+    padding: 8px 18px !important; /* espacio interior */
+    border-radius: 20px !important; /* redondeo de esquinas */
+    backdrop-filter: blur(4px) !important; /* filtro del fondo */
+    border: 1px solid rgba(255, 255, 255, 0.25) !important; /* borde */
+    white-space: nowrap !important; /* ajuste del texto */
+    display: block !important; /* visualización */
 }
 
 /* TRACKS DE CARRUSELES (INSTALACIONES Y ATAÚDES) */
+/* Selector: .items-instalacion-track */
 .items-instalacion-track,
 .items-gamabaja-track,
 .items-gamamedia-track,
 .items-gamaalta-track,
 .items-tallaspequenas-track,
 .items-tallasgrandes-track {
-    display: flex;
-    transition: transform 0.35s ease-in-out;
-    width: 100%;
-    align-items: stretch;
+    display: flex; /* visualización */
+    transition: transform 0.35s ease-in-out; /* transición */
+    width: 100%; /* ancho */
+    align-items: stretch; /* alineación transversal */
 }
 
+/* Selector: .item-instalacion */
 .item-instalacion,
 .item-gamabaja,
 .item-gamamedia,
 .item-gamaalta,
 .item-tallaspequenas,
 .item-tallasgrandes {
-    flex: 0 0 100%;
-    min-width: 100%;
-    box-sizing: border-box;
-    padding: 10px 0;
-    display: flex;
-    flex-direction: column;
+    flex: 0 0 100%; /* configuración flexible */
+    min-width: 100%; /* ancho mínimo */
+    box-sizing: border-box; /* cálculo de dimensiones */
+    padding: 10px 0; /* espacio interior */
+    display: flex; /* visualización */
+    flex-direction: column; /* dirección de los elementos */
 }
 
 /* INDICADORES INTERACTIVOS DE PUNTOS BLANCOS */
+/* Selector: .carrusel-indicadores */
 .carrusel-indicadores {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 12px;
+    display: flex; /* visualización */
+    justify-content: center; /* alineación principal */
+    gap: 8px; /* separación entre elementos */
+    margin-bottom: 12px; /* margen inferior */
 }
 
+/* Selector: .carrusel-indicadores .punto */
 .carrusel-indicadores .punto {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.4);
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.3s ease;
+    width: 12px; /* ancho */
+    height: 12px; /* altura */
+    border-radius: 50%; /* redondeo de esquinas */
+    background-color: rgba(255, 255, 255, 0.4); /* color de fondo */
+    cursor: pointer; /* tipo de cursor */
+    transition: background-color 0.3s ease, transform 0.3s ease; /* transición */
 }
 
+/* Selector: .carrusel-indicadores .punto.activo */
 .carrusel-indicadores .punto.activo {
-    background-color: #ffffff;
-    transform: scale(1.2);
+    background-color: #ffffff; /* color de fondo */
+    transform: scale(1.2); /* transformación */
 }
 
 /* ======================================================== */
 /* ESTILO DE BOTONES INSTITUCIONALES (VERDE CIRCULAR) */
 /* ======================================================== */
+/* Selector: .btn-inst-prev */
 .btn-inst-prev, .btn-inst-next,
 .btn-gb-prev, .btn-gb-next,
 .btn-gm-prev, .btn-gm-next,
@@ -492,36 +550,39 @@ body {
 .btn-u1-prev, .btn-u1-next,
 .btn-u2-prev, .btn-u2-next,
 .btn-u3-prev, .btn-u3-next {
-    position: absolute !important;
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-    background-color: rgba(0, 101, 86, 0.9) !important;
-    color: white !important;
-    border: none !important;
-    border-radius: 50% !important;
-    width: 44px !important;
-    height: 44px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    cursor: pointer !important;
-    z-index: 10 !important;
-    font-size: 1.2rem !important;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.35) !important;
-    transition: background-color 0.3s ease, transform 0.2s ease !important;
-    -webkit-tap-highlight-color: transparent; 
+    position: absolute !important; /* posicionamiento */
+    top: 50% !important; /* distancia superior */
+    transform: translateY(-50%) !important; /* transformación */
+    background-color: rgba(0, 101, 86, 0.9) !important; /* color de fondo */
+    color: white !important; /* color de texto */
+    border: none !important; /* borde */
+    border-radius: 50% !important; /* redondeo de esquinas */
+    width: 44px !important; /* ancho */
+    height: 44px !important; /* altura */
+    display: flex !important; /* visualización */
+    align-items: center !important; /* alineación transversal */
+    justify-content: center !important; /* alineación principal */
+    cursor: pointer !important; /* tipo de cursor */
+    z-index: 10 !important; /* orden de superposición */
+    font-size: 1.2rem !important; /* tamaño de letra */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35) !important; /* sombra del elemento */
+    transition: background-color 0.3s ease, transform 0.2s ease !important; /* transición */
+    -webkit-tap-highlight-color: transparent;  /* resaltado al tocar */
 }
 
+/* Selector: .btn-inst-prev */
 .btn-inst-prev, .btn-gb-prev, .btn-gm-prev, .btn-ga-prev, .btn-tp-prev, .btn-tg-prev,
 .btn-urnas-fila-prev, .btn-u1-prev, .btn-u2-prev, .btn-u3-prev {
-    left: -20px !important;
+    left: -20px !important; /* distancia izquierda */
 }
 
+/* Selector: .btn-inst-next */
 .btn-inst-next, .btn-gb-next, .btn-gm-next, .btn-ga-next, .btn-tp-next, .btn-tg-next,
 .btn-urnas-fila-next, .btn-u1-next, .btn-u2-next, .btn-u3-next {
-    right: -20px !important;
+    right: -20px !important; /* distancia derecha */
 }
 
+/* Selector: .btn-inst-prev:hover */
 .btn-inst-prev:hover, .btn-inst-next:hover,
 .btn-gb-prev:hover, .btn-gb-next:hover,
 .btn-gm-prev:hover, .btn-gm-next:hover,
@@ -532,193 +593,211 @@ body {
 .btn-u1-prev:hover, .btn-u1-next:hover,
 .btn-u2-prev:hover, .btn-u2-next:hover,
 .btn-u3-prev:hover, .btn-u3-next:hover {
-    background-color: #006556 !important;
-    transform: translateY(-50%) scale(1.1) !important;
+    background-color: #006556 !important; /* color de fondo */
+    transform: translateY(-50%) scale(1.1) !important; /* transformación */
 }
 
 /* ======================================================== */
 /* ESTRUCTURA DE 3 CARRUSELES DE URNAS (EN BLOQUES DE 3) */
 /* ======================================================== */
+/* Selector: .bloque-tres-carruseles-urnas */
 .bloque-tres-carruseles-urnas {
-    display: flex;
-    flex-direction: column;
-    gap: 50px;
-    max-width: 1100px;
-    margin: 0 auto;
-    padding-bottom: 80px !important;
+    display: flex; /* visualización */
+    flex-direction: column; /* dirección de los elementos */
+    gap: 50px; /* separación entre elementos */
+    max-width: 1100px; /* ancho máximo */
+    margin: 0 auto; /* margen exterior */
+    padding-bottom: 80px !important; /* espacio interior inferior */
 }
 
+/* Selector: .contenedor-carrusel-fila */
 .contenedor-carrusel-fila {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    width: 100%;
+    display: flex; /* visualización */
+    flex-direction: column; /* dirección de los elementos */
+    align-items: center; /* alineación transversal */
+    position: relative; /* posicionamiento */
+    width: 100%; /* ancho */
 }
 
+/* Selector: .wrapper-carrusel-3 */
 .wrapper-carrusel-3 {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    position: relative;
+    display: flex; /* visualización */
+    align-items: center; /* alineación transversal */
+    width: 100%; /* ancho */
+    position: relative; /* posicionamiento */
 }
 
+/* Selector: .viewport-carrusel-3 */
 .viewport-carrusel-3 {
-    overflow: hidden;
-    width: 100%;
-    border-radius: 12px;
+    overflow: hidden; /* desbordamiento */
+    width: 100%; /* ancho */
+    border-radius: 12px; /* redondeo de esquinas */
 }
 
+/* Selector: .track-carrusel-3 */
 .track-carrusel-3 {
-    display: flex;
-    transition: transform 0.4s ease-in-out;
-    gap: 15px;
-    width: 100%;
+    display: flex; /* visualización */
+    transition: transform 0.4s ease-in-out; /* transición */
+    gap: 15px; /* separación entre elementos */
+    width: 100%; /* ancho */
 }
 
+/* Selector: .tarjeta-urna-item */
 .tarjeta-urna-item {
-    flex: 0 0 calc((100% - 30px) / 3) !important;
-    min-width: calc((100% - 30px) / 3) !important;
-    box-sizing: border-box;
+    flex: 0 0 calc((100% - 30px) / 3) !important; /* configuración flexible */
+    min-width: calc((100% - 30px) / 3) !important; /* ancho mínimo */
+    box-sizing: border-box; /* cálculo de dimensiones */
 }
 
+/* Selector: .tarjeta-urna-item .tarjeta */
 .tarjeta-urna-item .tarjeta {
-    width: 100% !important;
-    min-height: 400px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
+    width: 100% !important; /* ancho */
+    min-height: 400px !important; /* altura mínima */
+    display: flex !important; /* visualización */
+    flex-direction: column !important; /* dirección de los elementos */
+    justify-content: space-between !important; /* alineación principal */
 }
 
 /* MODAL Y LIGHTBOX */
+/* Selector: #modalLightbox */
 #modalLightbox { 
-    display: none; 
-    position: fixed; 
-    z-index: 99999; 
-    top: 0; 
-    left: 0; 
-    width: 100%; 
-    height: 100vh; 
-    background-color: rgba(0, 0, 0, 0.92); 
-    backdrop-filter: blur(8px);
-    justify-content: center; 
-    align-items: center; 
-    overflow: hidden;
+    display: none;  /* visualización */
+    position: fixed;  /* posicionamiento */
+    z-index: 99999;  /* orden de superposición */
+    top: 0;  /* distancia superior */
+    left: 0;  /* distancia izquierda */
+    width: 100%;  /* ancho */
+    height: 100vh;  /* altura */
+    background-color: rgba(0, 0, 0, 0.92);  /* color de fondo */
+    backdrop-filter: blur(8px); /* filtro del fondo */
+    justify-content: center;  /* alineación principal */
+    align-items: center;  /* alineación transversal */
+    overflow: hidden; /* desbordamiento */
 }
 
+/* Selector: #modalZoomContainer */
 #modalZoomContainer {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    z-index: 2;
-    width: 100%;
-    height: 100vh;
+    position: absolute; /* posicionamiento */
+    inset: 0; /* distancias de los cuatro lados */
+    display: flex; /* visualización */
+    align-items: center; /* alineación transversal */
+    justify-content: center; /* alineación principal */
+    overflow: hidden; /* desbordamiento */
+    z-index: 2; /* orden de superposición */
+    width: 100%; /* ancho */
+    height: 100vh; /* altura */
 }
 
+/* Selector: #modalZoomContainer > div */
 #modalZoomContainer > div {
-    display: flex !important;
-    transition: transform 0.35s ease-in-out !important;
-    width: 100% !important;
-    height: 100vh !important;
-    align-items: center !important;
+    display: flex !important; /* visualización */
+    transition: transform 0.35s ease-in-out !important; /* transición */
+    width: 100% !important; /* ancho */
+    height: 100vh !important; /* altura */
+    align-items: center !important; /* alineación transversal */
 }
 
+/* Selector: .modal-slide-item */
 .modal-slide-item {
-    flex: 0 0 100% !important;
-    min-width: 100% !important;
-    max-width: 100% !important;
-    width: 100% !important;
-    height: 100vh !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    box-sizing: border-box !important;
-    padding: 20px !important;
-    overflow: hidden !important;
+    flex: 0 0 100% !important; /* configuración flexible */
+    min-width: 100% !important; /* ancho mínimo */
+    max-width: 100% !important; /* ancho máximo */
+    width: 100% !important; /* ancho */
+    height: 100vh !important; /* altura */
+    display: flex !important; /* visualización */
+    align-items: center !important; /* alineación transversal */
+    justify-content: center !important; /* alineación principal */
+    box-sizing: border-box !important; /* cálculo de dimensiones */
+    padding: 20px !important; /* espacio interior */
+    overflow: hidden !important; /* desbordamiento */
 }
 
+/* Selector: .modal-slide-item img */
 .modal-slide-item img,
 #imgAmpliada {
-    max-width: 90vw !important; 
-    max-height: 80vh !important; 
-    width: auto !important;
-    height: auto !important;
-    object-fit: contain !important; 
-    user-select: none; 
-    transition: transform 0.15s ease-out;
-    display: block !important;
-    margin: auto !important;
+    max-width: 90vw !important;  /* ancho máximo */
+    max-height: 80vh !important;  /* altura máxima */
+    width: auto !important; /* ancho */
+    height: auto !important; /* altura */
+    object-fit: contain !important;  /* ajuste de imagen */
+    user-select: none;  /* selección de texto */
+    transition: transform 0.15s ease-out; /* transición */
+    display: block !important; /* visualización */
+    margin: auto !important; /* margen exterior */
 }
 
+/* Selector: #modalPrev */
 #modalPrev, #modalNext {
-    position: absolute !important;
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-    bottom: auto !important;
-    background-color: rgba(0, 101, 86, 0.9) !important;
-    color: white !important;
-    border: none !important;
-    border-radius: 50% !important;
-    width: 52px !important;
-    height: 52px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    cursor: pointer !important;
-    z-index: 10003 !important;
-    font-size: 1.5rem !important;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.5) !important;
-    transition: background-color 0.3s ease, transform 0.2s ease !important;
+    position: absolute !important; /* posicionamiento */
+    top: 50% !important; /* distancia superior */
+    transform: translateY(-50%) !important; /* transformación */
+    bottom: auto !important; /* distancia inferior */
+    background-color: rgba(0, 101, 86, 0.9) !important; /* color de fondo */
+    color: white !important; /* color de texto */
+    border: none !important; /* borde */
+    border-radius: 50% !important; /* redondeo de esquinas */
+    width: 52px !important; /* ancho */
+    height: 52px !important; /* altura */
+    display: flex !important; /* visualización */
+    align-items: center !important; /* alineación transversal */
+    justify-content: center !important; /* alineación principal */
+    cursor: pointer !important; /* tipo de cursor */
+    z-index: 10003 !important; /* orden de superposición */
+    font-size: 1.5rem !important; /* tamaño de letra */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5) !important; /* sombra del elemento */
+    transition: background-color 0.3s ease, transform 0.2s ease !important; /* transición */
 }
 
 #modalPrev { left: 25px !important; right: auto !important; }
 #modalNext { right: 25px !important; left: auto !important; }
 
+/* Selector: #modalPrev:hover */
 #modalPrev:hover, #modalNext:hover {
-    background-color: #006556 !important;
-    transform: translateY(-50%) scale(1.1) !important;
+    background-color: #006556 !important; /* color de fondo */
+    transform: translateY(-50%) scale(1.1) !important; /* transformación */
 }
 
+/* Selector: #modalIndicadores */
 #modalIndicadores {
-    position: absolute !important;
-    bottom: 65px !important;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-    display: flex !important;
-    gap: 8px !important;
-    z-index: 10003 !important;
+    position: absolute !important; /* posicionamiento */
+    bottom: 65px !important; /* distancia inferior */
+    left: 50% !important; /* distancia izquierda */
+    transform: translateX(-50%) !important; /* transformación */
+    display: flex !important; /* visualización */
+    gap: 8px !important; /* separación entre elementos */
+    z-index: 10003 !important; /* orden de superposición */
 }
 
+/* Selector: .cerrar-modal */
 .cerrar-modal { 
-    position: fixed !important; 
-    top: 20px !important; 
-    right: 25px !important; 
-    color: #ffffff !important; 
-    background-color: rgba(0, 0, 0, 0.6) !important;
-    width: 45px !important;
-    height: 45px !important;
-    border-radius: 50% !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    font-size: 2.2rem !important; 
-    cursor: pointer !important; 
-    z-index: 100005 !important; 
-    box-shadow: 0 4px 10px rgba(0,0,0,0.5) !important;
-    transition: background-color 0.3s ease, transform 0.2s ease !important;
-    user-select: none;
+    position: fixed !important;  /* posicionamiento */
+    top: 20px !important;  /* distancia superior */
+    right: 25px !important;  /* distancia derecha */
+    color: #ffffff !important;  /* color de texto */
+    background-color: rgba(0, 0, 0, 0.6) !important; /* color de fondo */
+    width: 45px !important; /* ancho */
+    height: 45px !important; /* altura */
+    border-radius: 50% !important; /* redondeo de esquinas */
+    display: flex !important; /* visualización */
+    align-items: center !important; /* alineación transversal */
+    justify-content: center !important; /* alineación principal */
+    font-size: 2.2rem !important;  /* tamaño de letra */
+    cursor: pointer !important;  /* tipo de cursor */
+    z-index: 100005 !important;  /* orden de superposición */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5) !important; /* sombra del elemento */
+    transition: background-color 0.3s ease, transform 0.2s ease !important; /* transición */
+    user-select: none; /* selección de texto */
 }
 
+/* Selector: .cerrar-modal:hover */
 .cerrar-modal:hover { 
-    background-color: #006556 !important;
-    color: #ffffff !important; 
-    transform: scale(1.1);
+    background-color: #006556 !important; /* color de fondo */
+    color: #ffffff !important;  /* color de texto */
+    transform: scale(1.1); /* transformación */
 }
 
 /* OCULTA BOTONES FLOTANTES DE FONDO CUANDO EL MODAL ESTÁ ABIERTO */
+/* Selector: body.modal-abierto .btn-inst-prev */
 body.modal-abierto .btn-inst-prev,
 body.modal-abierto .btn-inst-next,
 body.modal-abierto .btn-gb-prev,
@@ -739,163 +818,183 @@ body.modal-abierto .btn-u2-prev,
 body.modal-abierto .btn-u2-next,
 body.modal-abierto .btn-u3-prev,
 body.modal-abierto .btn-u3-next {
-    display: none !important;
+    display: none !important; /* visualización */
 }
 
 /* PIE DE PÁGINA ANCHO COMPLETO (ESCRITORIO) */
+/* Selector: .footer-disclaimer */
 .footer-disclaimer {
-    width: 100vw !important;
-    position: relative !important;
-    left: 50% !important;
-    right: auto !important;
-    transform: translateX(-50%) !important;
-    max-width: 100vw !important;
-    background-color: rgba(188, 149, 91, 0.95) !important;
-    padding: 35px 5% 25px 5% !important;
-    box-sizing: border-box !important;
-    margin-top: auto !important;
-    margin-bottom: 0 !important;
-    z-index: 10 !important;
+    width: 100vw !important; /* ancho */
+    position: relative !important; /* posicionamiento */
+    left: 50% !important; /* distancia izquierda */
+    right: auto !important; /* distancia derecha */
+    transform: translateX(-50%) !important; /* transformación */
+    max-width: 100vw !important; /* ancho máximo */
+    background-color: rgba(188, 149, 91, 0.95) !important; /* color de fondo */
+    padding: 35px 5% 25px 5% !important; /* espacio interior */
+    box-sizing: border-box !important; /* cálculo de dimensiones */
+    margin-top: auto !important; /* margen superior */
+    margin-bottom: 0 !important; /* margen inferior */
+    z-index: 10 !important; /* orden de superposición */
 }
 
+/* Selector: .btn-facebook */
 .btn-facebook { 
-    background-color: #1877F2; 
-    color: white !important; 
-    padding: 10px 25px; 
-    border-radius: 20px; 
-    text-decoration: none; 
-    font-weight: bold; 
+    background-color: #1877F2;  /* color de fondo */
+    color: white !important;  /* color de texto */
+    padding: 10px 25px;  /* espacio interior */
+    border-radius: 20px;  /* redondeo de esquinas */
+    text-decoration: none;  /* decoración del texto */
+    font-weight: bold;  /* grosor */
 }
 
 .elemento-copiable { cursor: pointer; }
 
+/* Selector: .elemento-copiable:hover .texto-a-copiar */
 .elemento-copiable:hover .texto-a-copiar {
-    color: #006556 !important;
-    transition: color 0.3s ease;
+    color: #006556 !important; /* color de texto */
+    transition: color 0.3s ease; /* transición */
 }
 
 /* ======================================================== */
 /* RESPONSIVE MÓVIL Y TABLET (HASTA 768px) - TOTALMENTE CORREGIDO */
 /* ======================================================== */
+/* Consulta adaptable: las reglas siguientes se aplican cuando la ventana tiene un ancho igual o menor al límite indicado; adapta la interfaz a pantallas pequeñas. */
 @media (max-width: 768px) {
     .menu-toggle { display: flex; }
 
+/* Selector: .nav-links */
     .nav-links {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background-color: rgba(0, 101, 86, 0.98);
-        backdrop-filter: blur(12px);
-        flex-direction: column;
-        align-items: center;
-        padding: 25px 0;
-        gap: 20px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        display: none;
+        position: absolute; /* posicionamiento */
+        top: 100%; /* distancia superior */
+        left: 0; /* distancia izquierda */
+        width: 100%; /* ancho */
+        background-color: rgba(0, 101, 86, 0.98); /* color de fondo */
+        backdrop-filter: blur(12px); /* filtro del fondo */
+        flex-direction: column; /* dirección de los elementos */
+        align-items: center; /* alineación transversal */
+        padding: 25px 0; /* espacio interior */
+        gap: 20px; /* separación entre elementos */
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* borde inferior */
+        display: none; /* visualización */
     }
 
     .nav-links.active { display: flex; }
 
+/* Selector: .hero-section */
     .hero-section {
-        justify-content: flex-end;
-        overflow: hidden;
-        padding-top: 84px;
-        padding-bottom: 148px;
+        justify-content: flex-end; /* alineación principal */
+        overflow: hidden; /* desbordamiento */
+        padding-top: 84px; /* espacio interior superior */
+        padding-bottom: 148px; /* espacio interior inferior */
     }
 
+/* Selector: .contenido-central */
     .contenido-central {
-        padding: 0 20px;
-        margin-bottom: 24px;
+        padding: 0 20px; /* espacio interior */
+        margin-bottom: 24px; /* margen inferior */
     }
 
+/* Selector: .contenido-central h1 */
     .contenido-central h1 {
-        font-size: 1.75rem;
-        line-height: 1.15;
-        max-width: 100%;
-        margin-bottom: 10px;
+        font-size: 1.75rem; /* tamaño de letra */
+        line-height: 1.15; /* altura de línea */
+        max-width: 100%; /* ancho máximo */
+        margin-bottom: 10px; /* margen inferior */
     }
 
+/* Selector: .contenido-central p */
     .contenido-central p {
-        font-size: 0.95rem;
-        line-height: 1.35;
+        font-size: 0.95rem; /* tamaño de letra */
+        line-height: 1.35; /* altura de línea */
     }
 
+/* Selector: .controles-video-wrapper */
     .controles-video-wrapper {
-        position: absolute;
-        top: auto;
-        bottom: 20px;
-        left: 50%;
-        right: auto;
-        transform: translateX(-50%);
-        max-width: calc(100% - 32px);
-        z-index: 10;
+        position: absolute; /* posicionamiento */
+        top: auto; /* distancia superior */
+        bottom: 20px; /* distancia inferior */
+        left: 50%; /* distancia izquierda */
+        right: auto; /* distancia derecha */
+        transform: translateX(-50%); /* transformación */
+        max-width: calc(100% - 32px); /* ancho máximo */
+        z-index: 10; /* orden de superposición */
     }
 
     #contactos .grid-tarjetas { grid-template-columns: 1fr; }
 
     /* CONTENEDOR PRINCIPAL Y ESPACIO SUPERIOR PARA MENÚ FIJO */
+/* Selector: .contenedor-catalogo */
     .contenedor-catalogo {
-        padding-top: 125px !important;
-        padding-left: 0 !important;
-        padding-right: 0 !important;
-        width: 100% !important;
-        max-width: 100% !important;
+        padding-top: 125px !important; /* espacio interior superior */
+        padding-left: 0 !important; /* espacio interior izquierdo */
+        padding-right: 0 !important; /* espacio interior derecho */
+        width: 100% !important; /* ancho */
+        max-width: 100% !important; /* ancho máximo */
     }
 
     /* FILTROS DE CATEGORÍAS EN MÓVIL */
+/* Selector: .filtros-macro */
     .filtros-macro {
-        padding-top: 10px !important;
-        margin-bottom: 25px !important;
-        gap: 8px !important;
-        padding-left: 10px !important;
-        padding-right: 10px !important;
+        padding-top: 10px !important; /* espacio interior superior */
+        margin-bottom: 25px !important; /* margen inferior */
+        gap: 8px !important; /* separación entre elementos */
+        padding-left: 10px !important; /* espacio interior izquierdo */
+        padding-right: 10px !important; /* espacio interior derecho */
     }
 
+/* Selector: .btn-filtro-macro */
     .btn-filtro-macro {
-        padding: 8px 16px !important;
-        font-size: 0.85rem !important;
+        padding: 8px 16px !important; /* espacio interior */
+        font-size: 0.85rem !important; /* tamaño de letra */
     }
 
+/* Selector: .filtros-catalogo */
     .filtros-catalogo {
-        padding-left: 10px !important;
-        padding-right: 10px !important;
-        gap: 8px !important;
+        padding-left: 10px !important; /* espacio interior izquierdo */
+        padding-right: 10px !important; /* espacio interior derecho */
+        gap: 8px !important; /* separación entre elementos */
     }
 
+/* Selector: .btn-filtro */
     .btn-filtro {
-        padding: 6px 14px !important;
-        font-size: 0.85rem !important;
+        padding: 6px 14px !important; /* espacio interior */
+        font-size: 0.85rem !important; /* tamaño de letra */
     }
 
     /* TARJETAS EN MÓVIL */
+/* Selector: .tarjeta-urna-item */
     .tarjeta-urna-item {
-        flex: 0 0 100% !important;
-        min-width: 100% !important;
+        flex: 0 0 100% !important; /* configuración flexible */
+        min-width: 100% !important; /* ancho mínimo */
     }
 
+/* Selector: .tarjeta */
     .tarjeta {
-        min-height: auto !important;
-        padding: 15px 12px !important;
-        margin: 0 10px !important;
+        min-height: auto !important; /* altura mínima */
+        padding: 15px 12px !important; /* espacio interior */
+        margin: 0 10px !important; /* margen exterior */
     }
 
     /* IMÁGENES DENTRO DE LAS TARJETAS */
+/* Selector: .carrusel-tarjeta */
     .carrusel-tarjeta {
-        height: 180px !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        background: rgba(255, 255, 255, 0.8) !important;
+        height: 180px !important; /* altura */
+        display: flex !important; /* visualización */
+        align-items: center !important; /* alineación transversal */
+        justify-content: center !important; /* alineación principal */
+        background: rgba(255, 255, 255, 0.8) !important; /* fondo */
     }
 
+/* Selector: .carrusel-img */
     .carrusel-img {
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: contain !important;
+        width: 100% !important; /* ancho */
+        height: 100% !important; /* altura */
+        object-fit: contain !important; /* ajuste de imagen */
     }
 
     /* PADDING INTERNO EN CONTENEDORES PARA DAR ESPACIO A LAS FLECHAS */
+/* Selector: #carrusel-instalaciones-wrapper */
     #carrusel-instalaciones-wrapper,
     #carrusel-gamabaja-wrapper,
     #carrusel-gamamedia-wrapper,
@@ -903,26 +1002,29 @@ body.modal-abierto .btn-u3-next {
     #carrusel-tallaspequenas-wrapper,
     #carrusel-tallasgrandes-wrapper,
     .wrapper-carrusel-3 {
-        padding: 0 25px !important;
+        padding: 0 25px !important; /* espacio interior */
     }
 
     /* BOTONES/FLECHAS DE NAVEGACIÓN EN PÁGINA */
+/* Selector: .btn-inst-prev */
     .btn-inst-prev, .btn-gb-prev, .btn-gm-prev, .btn-ga-prev, .btn-tp-prev, .btn-tg-prev,
     .btn-urnas-fila-prev, .btn-u1-prev, .btn-u2-prev, .btn-u3-prev {
-        left: -5px !important;
-        width: 38px !important;
-        height: 38px !important;
-        font-size: 1rem !important;
+        left: -5px !important; /* distancia izquierda */
+        width: 38px !important; /* ancho */
+        height: 38px !important; /* altura */
+        font-size: 1rem !important; /* tamaño de letra */
     }
 
+/* Selector: .btn-inst-next */
     .btn-inst-next, .btn-gb-next, .btn-gm-next, .btn-ga-next, .btn-tp-next, .btn-tg-next,
     .btn-urnas-fila-next, .btn-u1-next, .btn-u2-next, .btn-u3-next {
-        right: -5px !important;
-        width: 38px !important;
-        height: 38px !important;
-        font-size: 1rem !important;
+        right: -5px !important; /* distancia derecha */
+        width: 38px !important; /* ancho */
+        height: 38px !important; /* altura */
+        font-size: 1rem !important; /* tamaño de letra */
     }
 
+/* Selector: .btn-inst-prev:active */
     .btn-inst-prev:active, .btn-inst-next:active,
     .btn-gb-prev:active, .btn-gb-next:active,
     .btn-gm-prev:active, .btn-gm-next:active,
@@ -933,10 +1035,11 @@ body.modal-abierto .btn-u3-next {
     .btn-u1-prev:active, .btn-u1-next:active,
     .btn-u2-prev:active, .btn-u2-next:active,
     .btn-u3-prev:active, .btn-u3-next:active {
-        transform: translateY(-50%) scale(1) !important;
-        background-color: #004d40 !important;
+        transform: translateY(-50%) scale(1) !important; /* transformación */
+        background-color: #004d40 !important; /* color de fondo */
     }
 
+/* Selector: .btn-inst-prev:hover */
     .btn-inst-prev:hover, .btn-inst-next:hover,
     .btn-gb-prev:hover, .btn-gb-next:hover,
     .btn-gm-prev:hover, .btn-gm-next:hover,
@@ -957,465 +1060,517 @@ body.modal-abierto .btn-u3-next {
     .btn-u1-prev:focus, .btn-u1-next:focus,
     .btn-u2-prev:focus, .btn-u2-next:focus,
     .btn-u3-prev:focus, .btn-u3-next:focus {
-        transform: translateY(-50%) scale(1) !important;
-        background-color: rgba(0, 101, 86, 0.9) !important;
+        transform: translateY(-50%) scale(1) !important; /* transformación */
+        background-color: rgba(0, 101, 86, 0.9) !important; /* color de fondo */
     }
 
     /* AJUSTE VERTICAL DEL MODAL MÓVIL */
+/* Selector: .guia-modal */
     .guia-modal {
-        bottom: 15px !important;
-        font-size: 0.78rem !important;
-        padding: 5px 14px !important;
-        z-index: 10003 !important;
+        bottom: 15px !important; /* distancia inferior */
+        font-size: 0.78rem !important; /* tamaño de letra */
+        padding: 5px 14px !important; /* espacio interior */
+        z-index: 10003 !important; /* orden de superposición */
     }
 
+/* Selector: #modalPrev */
     #modalPrev, #modalNext {
-        bottom: 65px !important;
-        top: auto !important;
-        transform: none !important;
-        width: 44px !important;
-        height: 44px !important;
-        font-size: 1.2rem !important;
-        z-index: 10004 !important;
+        bottom: 65px !important; /* distancia inferior */
+        top: auto !important; /* distancia superior */
+        transform: none !important; /* transformación */
+        width: 44px !important; /* ancho */
+        height: 44px !important; /* altura */
+        font-size: 1.2rem !important; /* tamaño de letra */
+        z-index: 10004 !important; /* orden de superposición */
     }
 
+/* Selector: #modalPrev */
     #modalPrev {
-        left: calc(50% - 55px) !important;
-        right: auto !important;
+        left: calc(50% - 55px) !important; /* distancia izquierda */
+        right: auto !important; /* distancia derecha */
     }
 
+/* Selector: #modalNext */
     #modalNext {
-        right: calc(50% - 55px) !important;
-        left: auto !important;
+        right: calc(50% - 55px) !important; /* distancia derecha */
+        left: auto !important; /* distancia izquierda */
     }
 
+/* Selector: #modalIndicadores */
     #modalIndicadores {
-        bottom: 125px !important;
-        left: 50% !important;
-        transform: translateX(-50%) !important;
-        z-index: 10003 !important;
+        bottom: 125px !important; /* distancia inferior */
+        left: 50% !important; /* distancia izquierda */
+        transform: translateX(-50%) !important; /* transformación */
+        z-index: 10003 !important; /* orden de superposición */
     }
 
+/* Selector: .modal-slide-item img */
     .modal-slide-item img,
     #imgAmpliada {
-        max-width: 90vw !important; 
-        max-height: 50vh !important; 
+        max-width: 90vw !important;  /* ancho máximo */
+        max-height: 50vh !important;  /* altura máxima */
     }
 
+/* Selector: .footer-disclaimer */
     .footer-disclaimer {
-        width: 100vw !important;
-        position: relative !important;
-        left: 50% !important;
-        right: auto !important;
-        transform: translateX(-50%) !important;
-        max-width: 100vw !important;
-        padding: 30px 20px 25px 20px !important;
-        box-sizing: border-box !important;
-        border-radius: 0 !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
+        width: 100vw !important; /* ancho */
+        position: relative !important; /* posicionamiento */
+        left: 50% !important; /* distancia izquierda */
+        right: auto !important; /* distancia derecha */
+        transform: translateX(-50%) !important; /* transformación */
+        max-width: 100vw !important; /* ancho máximo */
+        padding: 30px 20px 25px 20px !important; /* espacio interior */
+        box-sizing: border-box !important; /* cálculo de dimensiones */
+        border-radius: 0 !important; /* redondeo de esquinas */
+        margin-left: 0 !important; /* margen izquierdo */
+        margin-right: 0 !important; /* margen derecho */
     }
 }
 
 /* ======================================================== */
 /* ESTILO DE TARJETAS DE PROMOTORES SEGÚN BOCETO */
 /* ======================================================== */
+/* Selector: .tarjeta-promotor-boceto */
 .tarjeta-promotor-boceto {
-    display: flex;
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-    min-height: 230px;
-    transition: transform 0.3s ease;
+    display: flex; /* visualización */
+    background: rgba(255, 255, 255, 0.95); /* fondo */
+    border-radius: 16px; /* redondeo de esquinas */
+    overflow: hidden; /* desbordamiento */
+    border: 1px solid rgba(0, 0, 0, 0.1); /* borde */
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15); /* sombra del elemento */
+    min-height: 230px; /* altura mínima */
+    transition: transform 0.3s ease; /* transición */
 }
 
+/* Selector: .tarjeta-promotor-boceto:hover */
 .tarjeta-promotor-boceto:hover {
-    transform: translateY(-4px);
-    background: rgba(255, 255, 255, 1);
+    transform: translateY(-4px); /* transformación */
+    background: rgba(255, 255, 255, 1); /* fondo */
 }
 
+/* Selector: .info-promotor-lado */
 .info-promotor-lado {
-    flex: 1;
-    padding: 25px 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    border-right: 2px solid rgba(0, 101, 86, 0.15);
+    flex: 1; /* configuración flexible */
+    padding: 25px 20px; /* espacio interior */
+    display: flex; /* visualización */
+    flex-direction: column; /* dirección de los elementos */
+    align-items: center; /* alineación transversal */
+    justify-content: center; /* alineación principal */
+    text-align: center; /* alineación del texto */
+    border-right: 2px solid rgba(0, 101, 86, 0.15); /* borde derecho */
 }
 
+/* Selector: .img-icono-boceto */
 .img-icono-boceto {
-    width: 60px;
-    height: 60px;
-    object-fit: contain;
-    margin-bottom: 10px;
+    width: 60px; /* ancho */
+    height: 60px; /* altura */
+    object-fit: contain; /* ajuste de imagen */
+    margin-bottom: 10px; /* margen inferior */
 }
 
+/* Selector: .nombre-promotor */
 .nombre-promotor {
-    font-size: 1.15rem;
-    font-weight: bold;
-    color: #006556;
-    margin-bottom: 6px;
+    font-size: 1.15rem; /* tamaño de letra */
+    font-weight: bold; /* grosor */
+    color: #006556; /* color de texto */
+    margin-bottom: 6px; /* margen inferior */
 }
 
+/* Selector: .detalle-hospital */
 .detalle-hospital {
-    font-size: 0.85rem;
-    color: #444444;
-    margin-bottom: 15px;
-    line-height: 1.3;
+    font-size: 0.85rem; /* tamaño de letra */
+    color: #444444; /* color de texto */
+    margin-bottom: 15px; /* margen inferior */
+    line-height: 1.3; /* altura de línea */
 }
 
+/* Selector: .mapa-promotor-lado */
 .mapa-promotor-lado {
-    flex: 1.2;
-    min-height: 220px;
-    position: relative;
+    flex: 1.2; /* configuración flexible */
+    min-height: 220px; /* altura mínima */
+    position: relative; /* posicionamiento */
 }
 
+/* Consulta adaptable: las reglas siguientes se aplican cuando la ventana tiene un ancho igual o menor al límite indicado; adapta la interfaz a pantallas pequeñas. */
 @media (max-width: 768px) {
+/* Selector: .tarjeta-promotor-boceto */
     .tarjeta-promotor-boceto {
-        flex-direction: column;
+        flex-direction: column; /* dirección de los elementos */
     }
+/* Selector: .info-promotor-lado */
     .info-promotor-lado {
-        border-right: none;
-        border-bottom: 2px solid rgba(0, 101, 86, 0.15);
-        padding: 20px 15px;
+        border-right: none; /* borde derecho */
+        border-bottom: 2px solid rgba(0, 101, 86, 0.15); /* borde inferior */
+        padding: 20px 15px; /* espacio interior */
     }
+/* Selector: .mapa-promotor-lado */
     .mapa-promotor-lado {
-        min-height: 200px;
+        min-height: 200px; /* altura mínima */
     }
 }
 
 /* ======================================================== */
 /* CORRECCIÓN DE VIDEO PARA INDEX Y CATÁLOGO */
 /* ======================================================== */
+/* Selector: .video-background */
 .video-background { 
-    position: fixed; 
-    top: 50%; 
-    left: 50%; 
-    transform: translate(-50%, -50%); 
-    width: 100%; 
-    height: 100vh; 
-    object-fit: contain !important; 
-    z-index: 2; 
-    pointer-events: none; 
+    position: fixed;  /* posicionamiento */
+    top: 50%;  /* distancia superior */
+    left: 50%;  /* distancia izquierda */
+    transform: translate(-50%, -50%);  /* transformación */
+    width: 100%;  /* ancho */
+    height: 100vh;  /* altura */
+    object-fit: contain !important;  /* ajuste de imagen */
+    z-index: 2;  /* orden de superposición */
+    pointer-events: none;  /* eventos del puntero */
 }
 
+/* Selector: body:has(.contenedor-catalogo) #videoFondo */
 body:has(.contenedor-catalogo) #videoFondo {
-    display: none !important;
+    display: none !important; /* visualización */
 }
 
+/* Selector: body:has(.contenedor-catalogo) #videoFondoBlur */
 body:has(.contenedor-catalogo) #videoFondoBlur {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(1.25);
-    width: 100vw;
-    height: 100vh;
-    object-fit: cover !important;
-    filter: blur(25px) brightness(0.5);
-    z-index: -1;
-    pointer-events: none;
+    position: fixed; /* posicionamiento */
+    top: 50%; /* distancia superior */
+    left: 50%; /* distancia izquierda */
+    transform: translate(-50%, -50%) scale(1.25); /* transformación */
+    width: 100vw; /* ancho */
+    height: 100vh; /* altura */
+    object-fit: cover !important; /* ajuste de imagen */
+    filter: blur(25px) brightness(0.5); /* filtro visual */
+    z-index: -1; /* orden de superposición */
+    pointer-events: none; /* eventos del puntero */
 }
 
 /* ======================================================== */
 /* MODAL LIGHTBOX Y FONDOS DINÁMICOS POR DISPOSITIVO         */
 /* ======================================================== */
+/* Selector: #modalLightbox */
 #modalLightbox {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    background-color: rgba(0, 0, 0, 0.85); 
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    backdrop-filter: blur(6px);
-    z-index: 9999;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
+    position: fixed; /* posicionamiento */
+    top: 0; /* distancia superior */
+    left: 0; /* distancia izquierda */
+    width: 100%; /* ancho */
+    height: 100vh; /* altura */
+    background-color: rgba(0, 0, 0, 0.85);  /* color de fondo */
+    background-size: cover; /* tamaño del fondo */
+    background-position: center; /* posición del fondo */
+    background-repeat: no-repeat; /* repetición del fondo */
+    backdrop-filter: blur(6px); /* filtro del fondo */
+    z-index: 9999; /* orden de superposición */
+    display: none; /* visualización */
+    align-items: center; /* alineación transversal */
+    justify-content: center; /* alineación principal */
+    overflow: hidden; /* desbordamiento */
 }
 
 /* ======================================================== */
 /* PROPUESTA VISUAL LIMPIA: SOLO TÍTULO, PRECIO Y BOTÓN     */
 /* ======================================================== */
+/* Selector: #seccion-ataudes .tarjeta p:not(.info-asesoria) */
 #seccion-ataudes .tarjeta p:not(.info-asesoria),
 #seccion-ataudes .tarjeta .info-asesoria,
 #seccion-urnas .tarjeta p:not(.info-asesoria),
 #seccion-urnas .tarjeta .info-asesoria {
-    display: none !important;
+    display: none !important; /* visualización */
 }
 
+/* Selector: #seccion-ataudes .tarjeta */
 #seccion-ataudes .tarjeta,
 #seccion-urnas .tarjeta {
-    min-height: 380px !important;
-    padding: 22px 18px !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
-    background: rgba(255, 255, 255, 0.98) !important;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12) !important;
-    border-radius: 14px !important;
-    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+    min-height: 380px !important; /* altura mínima */
+    padding: 22px 18px !important; /* espacio interior */
+    display: flex !important; /* visualización */
+    flex-direction: column !important; /* dirección de los elementos */
+    justify-content: space-between !important; /* alineación principal */
+    background: rgba(255, 255, 255, 0.98) !important; /* fondo */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12) !important; /* sombra del elemento */
+    border-radius: 14px !important; /* redondeo de esquinas */
+    transition: transform 0.3s ease, box-shadow 0.3s ease !important; /* transición */
 }
 
+/* Selector: #seccion-ataudes .tarjeta:hover */
 #seccion-ataudes .tarjeta:hover,
 #seccion-urnas .tarjeta:hover {
-    transform: translateY(-6px) !important;
-    box-shadow: 0 10px 25px rgba(0, 101, 86, 0.2) !important;
+    transform: translateY(-6px) !important; /* transformación */
+    box-shadow: 0 10px 25px rgba(0, 101, 86, 0.2) !important; /* sombra del elemento */
 }
 
+/* Selector: #seccion-ataudes .tarjeta h3 */
 #seccion-ataudes .tarjeta h3,
 #seccion-urnas .tarjeta h3 {
-    font-size: 1.1rem !important;
-    color: #006556 !important;
-    margin: 12px 0 15px 0 !important;
-    font-weight: 700 !important;
-    line-height: 1.3 !important;
+    font-size: 1.1rem !important; /* tamaño de letra */
+    color: #006556 !important; /* color de texto */
+    margin: 12px 0 15px 0 !important; /* margen exterior */
+    font-weight: 700 !important; /* grosor */
+    line-height: 1.3 !important; /* altura de línea */
 }
 
+/* Selector: #seccion-ataudes .carrusel-tarjeta */
 #seccion-ataudes .carrusel-tarjeta,
 #seccion-urnas .carrusel-tarjeta {
-    height: 200px !important;
-    border-radius: 10px !important;
-    overflow: hidden !important;
-    background: #f8f9fa !important;
-    border: 1px solid rgba(0, 0, 0, 0.06) !important;
+    height: 200px !important; /* altura */
+    border-radius: 10px !important; /* redondeo de esquinas */
+    overflow: hidden !important; /* desbordamiento */
+    background: #f8f9fa !important; /* fondo */
+    border: 1px solid rgba(0, 0, 0, 0.06) !important; /* borde */
 }
 
+/* Selector: #seccion-ataudes .tarjeta .btn-accion */
 #seccion-ataudes .tarjeta .btn-accion,
 #seccion-urnas .tarjeta .btn-accion {
-    display: block !important;
-    width: 100% !important;
-    padding: 10px 15px !important;
-    background-color: #006556 !important;
-    color: #ffffff !important;
-    border-radius: 8px !important;
-    font-weight: bold !important;
-    font-size: 0.95rem !important;
-    text-align: center !important;
-    text-decoration: none !important;
-    box-shadow: 0 4px 12px rgba(0, 101, 86, 0.25) !important;
-    transition: background-color 0.3s ease, transform 0.2s ease !important;
+    display: block !important; /* visualización */
+    width: 100% !important; /* ancho */
+    padding: 10px 15px !important; /* espacio interior */
+    background-color: #006556 !important; /* color de fondo */
+    color: #ffffff !important; /* color de texto */
+    border-radius: 8px !important; /* redondeo de esquinas */
+    font-weight: bold !important; /* grosor */
+    font-size: 0.95rem !important; /* tamaño de letra */
+    text-align: center !important; /* alineación del texto */
+    text-decoration: none !important; /* decoración del texto */
+    box-shadow: 0 4px 12px rgba(0, 101, 86, 0.25) !important; /* sombra del elemento */
+    transition: background-color 0.3s ease, transform 0.2s ease !important; /* transición */
 }
 
+/* Selector: #seccion-ataudes .tarjeta .btn-accion:hover */
 #seccion-ataudes .tarjeta .btn-accion:hover,
 #seccion-urnas .tarjeta .btn-accion:hover {
-    background-color: #004d40 !important;
-    transform: scale(1.02) !important;
+    background-color: #004d40 !important; /* color de fondo */
+    transform: scale(1.02) !important; /* transformación */
 }
 
 /* ======================================================== */
 /* TEXTO EN PORTADA (HERO)                                  */
 /* ======================================================== */
+/* Selector: .contenido-central .texto-transparente-h1 */
 .contenido-central .texto-transparente-h1 {
-    color: #FFFFFF !important;
-    text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.85) !important;
-    transition: color 0.3s ease;
+    color: #FFFFFF !important; /* color de texto */
+    text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.85) !important; /* sombra del texto */
+    transition: color 0.3s ease; /* transición */
 }
 
+/* Selector: .contenido-central .texto-transparente-p */
 .contenido-central .texto-transparente-p {
-    color: #FFFFFF !important;
-    text-shadow: 1px 2px 6px rgba(0, 0, 0, 0.85) !important;
-    transition: color 0.3s ease;
+    color: #FFFFFF !important; /* color de texto */
+    text-shadow: 1px 2px 6px rgba(0, 0, 0, 0.85) !important; /* sombra del texto */
+    transition: color 0.3s ease; /* transición */
 }
 
 /* ======================================================== */
 /* ESTILO INSTITUCIONAL IMSS: BOTONES + SUBTEXTO "CONOCENOS" */
 /* ======================================================== */
+/* Selector: .controles-video-wrapper */
 .controles-video-wrapper {
-    position: absolute;
-    top: auto;
-    bottom: 28px;
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 7px;
-    max-width: calc(100% - 32px);
+    position: absolute; /* posicionamiento */
+    top: auto; /* distancia superior */
+    bottom: 28px; /* distancia inferior */
+    left: 50%; /* distancia izquierda */
+    right: auto; /* distancia derecha */
+    transform: translateX(-50%); /* transformación */
+    z-index: 10; /* orden de superposición */
+    display: flex; /* visualización */
+    flex-direction: column; /* dirección de los elementos */
+    align-items: center; /* alineación transversal */
+    gap: 7px; /* separación entre elementos */
+    max-width: calc(100% - 32px); /* ancho máximo */
 }
 
+/* Selector: .controles-video-botones */
 .controles-video-botones {
-    display: flex;
-    gap: 14px;
-    align-items: center;
+    display: flex; /* visualización */
+    gap: 14px; /* separación entre elementos */
+    align-items: center; /* alineación transversal */
 }
 
+/* Selector: .controles-video-botones button */
 .controles-video-botones button {
-    position: static !important;
-    width: 50px !important;
-    height: 50px !important;
-    border-radius: 50% !important;
-    padding: 0 !important;
-    font-size: 1.35rem !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    background: linear-gradient(145deg, #007a68, #005246) !important;
-    color: #ffffff !important;
-    border: 2px solid rgba(188, 149, 91, 0.75) !important;
-    cursor: pointer !important;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4) !important;
-    transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+    position: static !important; /* posicionamiento */
+    width: 50px !important; /* ancho */
+    height: 50px !important; /* altura */
+    border-radius: 50% !important; /* redondeo de esquinas */
+    padding: 0 !important; /* espacio interior */
+    font-size: 1.35rem !important; /* tamaño de letra */
+    display: flex !important; /* visualización */
+    justify-content: center !important; /* alineación principal */
+    align-items: center !important; /* alineación transversal */
+    background: linear-gradient(145deg, #007a68, #005246) !important; /* fondo */
+    color: #ffffff !important; /* color de texto */
+    border: 2px solid rgba(188, 149, 91, 0.75) !important; /* borde */
+    cursor: pointer !important; /* tipo de cursor */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4) !important; /* sombra del elemento */
+    transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease !important; /* transición */
 }
 
+/* Selector: .controles-video-botones button:hover */
 .controles-video-botones button:hover {
-    transform: translateY(-2px) scale(1.05) !important;
-    border-color: #bc955b !important;
-    box-shadow: 0 7px 18px rgba(0, 101, 86, 0.5) !important;
+    transform: translateY(-2px) scale(1.05) !important; /* transformación */
+    border-color: #bc955b !important; /* color del borde */
+    box-shadow: 0 7px 18px rgba(0, 101, 86, 0.5) !important; /* sombra del elemento */
 }
 
+/* Selector: .controles-video-botones button:active */
 .controles-video-botones button:active {
-    transform: scale(0.97) !important;
+    transform: scale(0.97) !important; /* transformación */
 }
 
+/* Selector: .subtexto-controles-video */
 .subtexto-controles-video {
-    color: #ffffff;
-    text-decoration: none;
-    background-color: rgba(0, 101, 86, 0.88);
-    border: 1px solid rgba(188, 149, 91, 0.65);
-    padding: 3px 11px;
-    border-radius: 999px;
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(6px);
-    cursor: pointer;
-    transition: transform 0.2s ease, border-color 0.25s ease, background-color 0.25s ease;
+    color: #ffffff; /* color de texto */
+    text-decoration: none; /* decoración del texto */
+    background-color: rgba(0, 101, 86, 0.88); /* color de fondo */
+    border: 1px solid rgba(188, 149, 91, 0.65); /* borde */
+    padding: 3px 11px; /* espacio interior */
+    border-radius: 999px; /* redondeo de esquinas */
+    font-size: 0.7rem; /* tamaño de letra */
+    font-weight: 700; /* grosor */
+    text-transform: uppercase; /* transformación del texto */
+    letter-spacing: 1.2px; /* espaciado entre letras */
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35); /* sombra del elemento */
+    backdrop-filter: blur(6px); /* filtro del fondo */
+    cursor: pointer; /* tipo de cursor */
+    transition: transform 0.2s ease, border-color 0.25s ease, background-color 0.25s ease; /* transición */
 }
 
+/* Selector: .subtexto-controles-video:hover */
 .subtexto-controles-video:hover {
-    transform: translateY(-1px) scale(1.04);
-    border-color: #bc955b;
-    background-color: #006556;
+    transform: translateY(-1px) scale(1.04); /* transformación */
+    border-color: #bc955b; /* color del borde */
+    background-color: #006556; /* color de fondo */
 }
 
 /* ======================================================== */
 /* VÍNCULO FLOTANTE EN ESQUINA SUPERIOR DERECHA             */
 /* ======================================================== */
+/* Selector: .encuesta-flotante-wrapper */
 .encuesta-flotante-wrapper {
-    position: fixed;
-    top: 85px;
-    bottom: auto;
-    right: 30px;
-    left: auto;
-    z-index: 999;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 7px;
+    position: fixed; /* posicionamiento */
+    top: 85px; /* distancia superior */
+    bottom: auto; /* distancia inferior */
+    right: 30px; /* distancia derecha */
+    left: auto; /* distancia izquierda */
+    z-index: 999; /* orden de superposición */
+    display: flex; /* visualización */
+    flex-direction: column; /* dirección de los elementos */
+    align-items: center; /* alineación transversal */
+    gap: 7px; /* separación entre elementos */
 }
 
+/* Selector: .circulo-encuesta */
 .circulo-encuesta {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-decoration: none;
-    font-size: 1.45rem;
-    font-weight: 700;
-    line-height: 1;
-    color: #ffffff;
-    background: linear-gradient(145deg, #007a68, #005246);
-    border: 2px solid rgba(188, 149, 91, 0.75);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
-    transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-    cursor: pointer;
+    width: 50px; /* ancho */
+    height: 50px; /* altura */
+    border-radius: 50%; /* redondeo de esquinas */
+    display: flex; /* visualización */
+    justify-content: center; /* alineación principal */
+    align-items: center; /* alineación transversal */
+    text-decoration: none; /* decoración del texto */
+    font-size: 1.45rem; /* tamaño de letra */
+    font-weight: 700; /* grosor */
+    line-height: 1; /* altura de línea */
+    color: #ffffff; /* color de texto */
+    background: linear-gradient(145deg, #007a68, #005246); /* fondo */
+    border: 2px solid rgba(188, 149, 91, 0.75); /* borde */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4); /* sombra del elemento */
+    transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease; /* transición */
+    cursor: pointer; /* tipo de cursor */
 }
 
+/* Selector: .circulo-encuesta:hover */
 .circulo-encuesta:hover {
-    transform: translateY(-2px) scale(1.05);
-    border-color: #bc955b;
-    box-shadow: 0 7px 18px rgba(0, 101, 86, 0.5);
+    transform: translateY(-2px) scale(1.05); /* transformación */
+    border-color: #bc955b; /* color del borde */
+    box-shadow: 0 7px 18px rgba(0, 101, 86, 0.5); /* sombra del elemento */
 }
 
+/* Selector: .circulo-encuesta:active */
 .circulo-encuesta:active {
-    transform: scale(0.97);
+    transform: scale(0.97); /* transformación */
 }
 
+/* Selector: .subtexto-encuesta */
 .subtexto-encuesta {
-    color: #ffffff;
-    background-color: rgba(0, 101, 86, 0.88);
-    border: 1px solid rgba(188, 149, 91, 0.65);
-    padding: 3px 10px;
-    border-radius: 999px;
-    font-size: 0.68rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.9px;
-    white-space: nowrap;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(6px);
-    user-select: none;
-    pointer-events: none;
+    color: #ffffff; /* color de texto */
+    background-color: rgba(0, 101, 86, 0.88); /* color de fondo */
+    border: 1px solid rgba(188, 149, 91, 0.65); /* borde */
+    padding: 3px 10px; /* espacio interior */
+    border-radius: 999px; /* redondeo de esquinas */
+    font-size: 0.68rem; /* tamaño de letra */
+    font-weight: 700; /* grosor */
+    text-transform: uppercase; /* transformación del texto */
+    letter-spacing: 0.9px; /* espaciado entre letras */
+    white-space: nowrap; /* ajuste del texto */
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35); /* sombra del elemento */
+    backdrop-filter: blur(6px); /* filtro del fondo */
+    user-select: none; /* selección de texto */
+    pointer-events: none; /* eventos del puntero */
 }
 
+/* Consulta adaptable: las reglas siguientes se aplican cuando la ventana tiene un ancho igual o menor al límite indicado; adapta la interfaz a pantallas pequeñas. */
 @media (max-width: 768px) {
+/* Selector: .encuesta-flotante-wrapper */
     .encuesta-flotante-wrapper {
-        display: none !important;
+        display: none !important; /* visualización */
     }
 
+/* Selector: .nav-links .encuesta-menu-movil */
     .nav-links .encuesta-menu-movil {
-        display: none;
+        display: none; /* visualización */
     }
 
+/* Selector: .nav-links.active .encuesta-menu-movil */
     .nav-links.active .encuesta-menu-movil {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 8px 16px;
-        border-radius: 999px;
-        background: linear-gradient(145deg, #007a68, #005246);
-        border: 2px solid rgba(188, 149, 91, 0.75);
-        color: #ffffff;
-        font-size: 0.95rem;
-        font-weight: 700;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+        display: inline-flex; /* visualización */
+        align-items: center; /* alineación transversal */
+        justify-content: center; /* alineación principal */
+        gap: 8px; /* separación entre elementos */
+        padding: 8px 16px; /* espacio interior */
+        border-radius: 999px; /* redondeo de esquinas */
+        background: linear-gradient(145deg, #007a68, #005246); /* fondo */
+        border: 2px solid rgba(188, 149, 91, 0.75); /* borde */
+        color: #ffffff; /* color de texto */
+        font-size: 0.95rem; /* tamaño de letra */
+        font-weight: 700; /* grosor */
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); /* sombra del elemento */
     }
 
+/* Selector: .nav-links.active .encuesta-menu-movil::before */
     .nav-links.active .encuesta-menu-movil::before {
-        content: "?";
-        width: 24px;
-        height: 24px;
-        border-radius: 50%;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background-color: rgba(0, 0, 0, 0.25);
-        border: 1px solid rgba(188, 149, 91, 0.75);
-        font-size: 0.9rem;
-        font-weight: 700;
-        line-height: 1;
+        content: "?"; /* contenido generado */
+        width: 24px; /* ancho */
+        height: 24px; /* altura */
+        border-radius: 50%; /* redondeo de esquinas */
+        display: inline-flex; /* visualización */
+        align-items: center; /* alineación transversal */
+        justify-content: center; /* alineación principal */
+        background-color: rgba(0, 0, 0, 0.25); /* color de fondo */
+        border: 1px solid rgba(188, 149, 91, 0.75); /* borde */
+        font-size: 0.9rem; /* tamaño de letra */
+        font-weight: 700; /* grosor */
+        line-height: 1; /* altura de línea */
     }
 
+/* Selector: .nav-links.active .encuesta-menu-movil:hover */
     .nav-links.active .encuesta-menu-movil:hover {
-        border-color: #bc955b;
-        color: #ffffff;
+        border-color: #bc955b; /* color del borde */
+        color: #ffffff; /* color de texto */
     }
 }
 
+/* Selector: .encuesta-menu-movil */
 .encuesta-menu-movil {
-    display: none;
+    display: none; /* visualización */
 }
+/* Consulta adaptable: las reglas siguientes se aplican cuando la ventana tiene un ancho igual o mayor al límite indicado; adapta la interfaz a pantallas grandes. */
 @media (min-width: 769px) {
+/* Selector: .controles-video-wrapper */
     .controles-video-wrapper {
-        top: auto;
-        bottom: 18px;
-        left: auto;
-        right: 28px;
-        transform: none;
+        top: auto; /* distancia superior */
+        bottom: 18px; /* distancia inferior */
+        left: auto; /* distancia izquierda */
+        right: 28px; /* distancia derecha */
+        transform: none; /* transformación */
     }
 }

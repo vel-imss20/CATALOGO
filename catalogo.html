@@ -1,41 +1,71 @@
 <!DOCTYPE html>
 <html lang="es"> 
+    <!-- 1. CONFIGURACIÓN DEL DOCUMENTO -->
     <head>
+        <!-- 1.1. Permite mostrar correctamente letras, acentos y caracteres especiales. -->
         <meta charset="UTF-8">
+
+        <!-- 1.2. Adapta el contenido al tamaño de pantalla del dispositivo. -->
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <!-- 1.3. Define el título que aparece en la pestaña del navegador. -->
         <title> Catálogo | Velatorios IMSS N° 20 </title>
+
+        <!-- 1.4. Conecta el documento con la hoja de estilos que controla su apariencia. -->
         <link rel="stylesheet" href="style.css">
     </head>
     
     <body>
-        <!-- ENCABEZADO -->
+        <!-- 2. ENCABEZADO Y MENÚ DE NAVEGACIÓN -->
         <header class="header-fijo">
             <div class="nav-container">
-                <div class="logo-sitio"><a href="index.html"> Velatorios IMSS N° 20 </a></div>
+
+                <!-- 2.1. Muestra el nombre del sitio y permite regresar a la página de inicio. -->
+                <div class="logo-sitio">
+                    <a href="index.html"> Velatorios IMSS N° 20 </a>
+                </div>
                 
+                <!-- 2.2. Contiene el botón que permite desplegar el menú en dispositivos móviles. -->
                 <div class="menu-toggle" id="mobile-menu-btn">
                     <span></span>
                     <span></span>
                     <span></span>
                 </div>
 
+                <!-- 2.3. Contiene los enlaces de navegación entre las páginas del sitio. -->
                 <nav class="nav-links" id="nav-menu">
+
+                    <!-- 2.3.1. Enlace para regresar a la página de inicio. -->
                     <a href="index.html"> Inicio </a>
+
+                    <!-- 2.3.2. Enlace a la página del catálogo. La clase "activo" identifica la página actual. -->
                     <a href="catalogo.html" class="activo"> Catálogo </a>
+
+                    <!-- 2.3.3. Enlace para consultar la página de contactos. -->
                     <a href="contactos.html"> Contactos </a>
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSceEugnqKfxIL6vQZbELn_NdUTNOfK80LB9W4ZEGi9sZ30B_g/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" class="encuesta-menu-movil" title="Responder Encuesta de satisfacción" aria-label="Encuesta de satisfacción">Encuesta de satisfacción</a>
+
+                    <!-- 2.3.4. Enlace para abrir la encuesta de satisfacción en otra pestaña del navegador. -->
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSceEugnqKfxIL6vQZbELn_NdUTNOfK80LB9W4ZEGi9sZ30B_g/viewform?usp=publish-editor"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="encuesta-menu-movil"
+                        title="Responder Encuesta de satisfacción"
+                        aria-label="Encuesta de satisfacción">Encuesta de satisfacción</a>
                 </nav>
             </div>
         </header>
     
-        <!-- VIDEO DE FONDO -->
+        <!-- 3. VIDEO DE FONDO -->
         <div class="video-container-bg">
-            <!-- Difuminado -->
+
+            <!-- 3.1. Reproduce una versión difuminada del video como fondo decorativo. -->
             <video id="videoFondoBlur" autoplay loop muted playsinline class="video-background-blur">
                 <source src="MULTIMEDIA/VIDEO/VelatorioEcatepec.mp4" type="video/mp4">
             </video>
         </div>
 
+        <!-- 4. CONTENEDOR PRINCIPAL DEL CATÁLOGO -->
+        <!-- Agrupa el contenido del catálogo y establece su tamaño, separación y posición. -->
         <div class="contenedor-catalogo" 
         style="padding-top: 100px; 
         background: transparent; 
@@ -45,25 +75,45 @@
         padding-right: 1rem; 
         padding-bottom: 0;">
 
-        <!-- FILTROS SERVICIOS -->
-        <div class="filtros-macro" style="margin-bottom: 35px;">
-            <button class="btn-filtro-macro activo" data-target="paquetes">Paquetes</button>
-            <button class="btn-filtro-macro" data-target="instalaciones">Instalaciones</button>
-            <button class="btn-filtro-macro" data-target="ataudes">Ataúdes</button>
-            <button class="btn-filtro-macro" data-target="urnas">Urnas</button>
-        </div>
+            <!-- 4.1. FILTROS DE CATEGORÍAS DE SERVICIOS -->
+            <!-- Agrupa los botones que permiten seleccionar las categorías del catálogo. -->
+            <div class="filtros-macro" style="margin-bottom: 35px;">
 
-        <!-- PAQUETES -->
+                <!-- 4.2.2. Muestra la categoría de paquetes, seleccionada inicialmente. -->
+                <button class="btn-filtro-macro activo" data-target="paquetes">Paquetes</button>
+
+                <!-- 4.2.3. Permite seleccionar la categoría de instalaciones. -->
+                <button class="btn-filtro-macro" data-target="instalaciones">Instalaciones</button>
+
+                <!-- 4.2.4. Permite seleccionar la categoría de ataúdes. -->
+                <button class="btn-filtro-macro" data-target="ataudes">Ataúdes</button>
+
+                <!-- 4.2.5. Permite seleccionar la categoría de urnas. -->
+                <button class="btn-filtro-macro" data-target="urnas">Urnas</button>
+            </div>
+
+
+        <!-- 5. SECCIÓN DE PAQUETES -->
+        <!-- 5.1. Contiene la información de los planes de previsión funeraria y paquetes disponibles. -->
         <div id="seccion-paquetes" class="grupo-macro" style="display: none;">
             <div style="padding: 1rem 0; max-width: 1100px; margin: 0 auto;">
+
+                <!-- 5.1.1. Título principal de la sección de paquetes. -->
                 <h2 class="titulo-seccion" style="color: #ffffff; text-shadow: 1px 2px 6px rgba(0,0,0,0.8); text-align: center; margin-bottom: 10px;">Planes de Previsión y Paquetes</h2>
+
+                <!-- 5.1.2. Describe las opciones de previsión funeraria disponibles. -->
                 <p style="color: #ffffff; text-shadow: 1px 2px 4px rgba(0,0,0,0.8); text-align: center; margin-bottom: 35px; font-size: 1.1rem;">
                     Conoce las opciones de previsión funeraria, planes de pago anticipado y costos especiales para tu tranquilidad.
                 </p>
 
-                <!-- Beneficios generales en barra horizontal moderna -->
+                <!-- 5.2. BENEFICIOS GENERALES DEL PLAN DE PAGO ANTICIPADO -->
+                <!-- 5.2.1. Presenta los beneficios principales mediante una distribución en columnas. -->
                 <div style="background: rgba(0, 101, 86, 0.95); color: white; padding: 22px 28px; border-radius: 12px; margin-bottom: 35px; box-shadow: 0 6px 20px rgba(0,0,0,0.3); border: 2px solid rgba(255,255,255,0.3);">
+
+                    <!-- 5.2.2. Título del bloque de beneficios. -->
                     <h3 style="color: #bc955b; margin-bottom: 12px; font-size: 1.2rem; text-align: center; text-transform: uppercase; letter-spacing: 1px; font-weight: bold;">Beneficios del Plan de Pago Anticipado</h3>
+
+                    <!-- 5.2.3. Contiene la lista de beneficios del plan. -->
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; font-size: 0.95rem; line-height: 1.4; font-weight: 500;">
                         <div>✓ Cubre un único servicio funerario según el paquete elegido.</div>
                         <div>✓ 100% transferible para mayor flexibilidad.</div>
@@ -72,18 +122,25 @@
                     </div>
                 </div>
 
-                <!-- Planes Principales (Básico y Cremación lado a lado) -->
+                <!-- 5.3. PLANES PRINCIPALES -->
+                <!-- 5.3.1. Organiza las tarjetas de los planes Básico y Cremación en columnas. -->
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 30px; margin-bottom: 35px;">
                     
-                    <!-- PLAN BÁSICO -->
+                    <!-- 5.3.2. PLAN BÁSICO -->
+                    <!-- 5.3.2.1. Contenedor de información, características y costos del plan Básico. -->
                     <div style="background: rgba(255, 255, 255, 0.99); border-radius: 12px; overflow: hidden; border-top: 6px solid #006556; border-left: 2px solid rgba(0,0,0,0.15); border-right: 2px solid rgba(0,0,0,0.15); border-bottom: 2px solid rgba(0,0,0,0.15); display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 8px 25px rgba(0,0,0,0.2);">
                         <div style="padding: 25px;">
                             <div style="text-align: center; border-bottom: 2px solid #ddd; padding-bottom: 15px; margin-bottom: 20px;">
+
+                                <!-- 5.3.2.2. Identifica el tipo de plan. -->
                                 <span style="background: #006556; color: white; padding: 5px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase;">Plan Tradicional</span>
+
+                                <!-- 5.3.2.3. Nombre del paquete y precio vigente. Actualizar cuando cambie la tarifa. -->
                                 <h3 style="color: #006556; font-size: 1.6rem; margin: 10px 0 5px 0; font-weight: bold;">Básico</h3>
                                 <div style="font-size: 2.1rem; font-weight: bold; color: #111;">$11,850.00 <span style="font-size: 0.8rem; font-weight: normal; color: #555;">(1)</span></div>
                             </div>
 
+                            <!-- 5.3.2.4. Lista los servicios incluidos en el plan Básico. -->
                             <ul style="list-style: none; padding: 0; margin: 0 0 20px 0; font-size: 0.95rem; color: #333; display: flex; flex-direction: column; gap: 8px; font-weight: 500;">
                                 <li>✔ Velación en capilla o en domicilio.</li>
                                 <li>✔ Arreglo estético y embalsamamiento.</li>
@@ -92,6 +149,7 @@
                                 <li>✔ Ataúd gama media nuevo.</li>
                             </ul>
 
+                            <!-- 5.3.2.5. Muestra las mensualidades correspondientes a diferentes plazos de pago. -->
                             <div style="background: #f4f6f7; padding: 14px; border-radius: 8px; border: 2px solid #cbd3d9;">
                                 <div style="font-weight: bold; color: #006556; margin-bottom: 6px; font-size: 0.85rem; text-align: center; text-transform: uppercase;">Mensualidades sin intereses</div>
                                 <div style="display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 4px; color: #333; font-weight: 600;"><span>6 meses:</span> <strong>$1,975.00</strong></div>
@@ -101,21 +159,28 @@
                             </div>
                         </div>
                         
+                        <!-- 5.3.2.6. Pie de la tarjeta con información de consulta y enlace a contactos. -->
                         <div style="padding: 15px 25px; background: #e9ecef; text-align: center; border-top: 1px solid #ddd;">
                             <p style="font-size: 0.8rem; color: #555; margin-bottom: 8px; font-weight: 600;">Cuota para el ciclo actual</p>
                             <a href="contactos.html" class="btn-accion" style="display: block; text-align: center;">Consultar con Promotores</a>
                         </div>
                     </div>
 
-                    <!-- PLAN CREMACIÓN -->
+                    <!-- 5.3.3. PLAN CREMACIÓN -->
+                    <!-- 5.3.3.1. Contenedor de información, características y costos del plan de Cremación. -->
                     <div style="background: rgba(255, 255, 255, 0.99); border-radius: 12px; overflow: hidden; border-top: 6px solid #bc955b; border-left: 2px solid rgba(0,0,0,0.15); border-right: 2px solid rgba(0,0,0,0.15); border-bottom: 2px solid rgba(0,0,0,0.15); display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 8px 25px rgba(0,0,0,0.2);">
                         <div style="padding: 25px;">
                             <div style="text-align: center; border-bottom: 2px solid #ddd; padding-bottom: 15px; margin-bottom: 20px;">
+
+                                <!-- 5.3.3.2. Identifica el tipo de plan de cremación. -->
                                 <span style="background: #bc955b; color: white; padding: 5px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase;">Plan Cremación (2)</span>
+
+                                <!-- 5.3.3.3. Nombre del paquete y precio vigente. Actualizar cuando cambie la tarifa. -->
                                 <h3 style="color: #006556; font-size: 1.6rem; margin: 10px 0 5px 0; font-weight: bold;">Cremación</h3>
                                 <div style="font-size: 2.1rem; font-weight: bold; color: #111;">$11,850.00 <span style="font-size: 0.8rem; font-weight: normal; color: #555;">(1)</span></div>
                             </div>
 
+                            <!-- 5.3.3.4. Lista los servicios incluidos en el plan de Cremación. -->
                             <ul style="list-style: none; padding: 0; margin: 0 0 20px 0; font-size: 0.95rem; color: #333; display: flex; flex-direction: column; gap: 8px; font-weight: 500;">
                                 <li>✔ Velación en capilla o en domicilio.</li>
                                 <li>✔ Arreglo estético y embalsamamiento.</li>
@@ -126,11 +191,13 @@
                                 <li>✔ Servicio de cremación.</li>
                             </ul>
 
+                            <!-- 5.3.3.5. Muestra una nota relacionada con las condiciones del plan. -->
                             <div style="background: #fdf5d7; padding: 14px; border-radius: 8px; border: 2px solid #e2cb82; text-align: center; margin-top: 25px;">
                                 <p style="color: #7d612e; font-weight: bold; font-size: 0.9rem; margin: 0;">NO INCLUYE URNA <br><span style="font-weight: normal; font-size: 0.82rem;">(según notas oficiales del plan)</span></p>
                             </div>
                         </div>
 
+                        <!-- 5.3.3.6. Pie de la tarjeta con información de consulta y enlace a contactos. -->
                         <div style="padding: 15px 25px; background: #e9ecef; text-align: center; border-top: 1px solid #ddd;">
                             <p style="font-size: 0.8rem; color: #555; margin-bottom: 8px; font-weight: 600;">Consulte plazos y mensualidades</p>
                             <a href="contactos.html" class="btn-accion" style="display: block; text-align: center;">Consultar con Promotores</a>
@@ -139,31 +206,46 @@
 
                 </div>
 
-                <!-- SECCIÓN DETALLADA: PREVISIÓN FUNERARIA Y COSTOS ESPECIALES -->
+                <!-- 5.4. PREVISIÓN FUNERARIA Y COSTOS ESPECIALES -->
+                <!-- 5.4.1. Agrupa información sobre afiliaciones, renovaciones y planes especiales. -->
                 <div style="background: rgba(255, 255, 255, 0.98); border-radius: 12px; padding: 25px; margin-bottom: 35px; border: 2px solid rgba(0,0,0,0.2); box-shadow: 0 8px 25px rgba(0,0,0,0.2);">
+
+                    <!-- 5.4.2. Título del apartado de previsión y costos especiales. -->
                     <h3 style="color: #006556; margin-bottom: 20px; font-size: 1.25rem; text-align: center; border-bottom: 2px solid #006556; padding-bottom: 8px; font-weight: bold; text-transform: uppercase;">Previsión Funeraria y Costos Especiales</h3>
                     
+                    <!-- 5.4.3. Divide la información en dos columnas. -->
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
                         
-                        <!-- Columna Izquierda: Previsión Actual y Anterior -->
+                        <!-- 5.4.4. COLUMNA IZQUIERDA: PREVISIÓN ACTUAL Y ANTERIOR -->
                         <div style="background: #f4f6f7; padding: 20px; border-radius: 10px; border: 1px solid #cbd3d9; display: flex; flex-direction: column; justify-content: space-between;">
                             <div>
+
+                                <!-- 5.4.4.1. Encabezado de los costos de afiliación y renovación actuales. -->
                                 <h4 style="color: #006556; font-size: 1.05rem; margin-bottom: 12px; font-weight: bold; text-transform: uppercase; border-bottom: 1px solid #dcdcdc; padding-bottom: 6px;">Previsión Funeraria Actual</h4>
+
+                                <!-- 5.4.4.2. Lista los costos actuales de afiliación y renovación. -->
                                 <ul style="list-style: none; padding: 0; margin: 0 0 15px 0; font-size: 0.92rem; color: #333; display: flex; flex-direction: column; gap: 8px; font-weight: 500;">
                                     <li style="display: flex; justify-content: space-between; align-items: center;"><span>Afiliación y Renovación Económico:</span> <strong style="color: #006556;">$700.00</strong></li>
                                     <li style="display: flex; justify-content: space-between; align-items: center;"><span>Afiliación y Renovación Básico:</span> <strong style="color: #006556;">$1,050.00</strong></li>
                                     <li style="display: flex; justify-content: space-between; align-items: center;"><span>Afiliación y Renovación Cremación:</span> <strong style="color: #006556;">$1,170.00</strong></li>
                                 </ul>
 
+                                <!-- 5.4.4.3. Encabezado del costo correspondiente a la previsión anterior. -->
                                 <h4 style="color: #555; font-size: 0.95rem; margin-bottom: 8px; font-weight: bold; text-transform: uppercase; border-bottom: 1px solid #dcdcdc; padding-bottom: 6px;">Previsión Funeraria Anterior</h4>
+
+                                <!-- 5.4.4.4. Muestra el costo de renovación de la previsión anterior. -->
                                 <div style="display: flex; justify-content: space-between; font-size: 0.92rem; color: #333; font-weight: 500;"><span>Renovación de Previsión:</span> <strong style="color: #444;">$650.00</strong></div>
                             </div>
                         </div>
 
-                        <!-- Columna Derecha: Planes Empresariales y Especiales -->
+                        <!-- 5.4.5. COLUMNA DERECHA: PLANES EMPRESARIALES Y ESPECIALES -->
                         <div style="background: #f4f6f7; padding: 20px; border-radius: 10px; border: 1px solid #cbd3d9; display: flex; flex-direction: column; justify-content: space-between;">
                             <div>
+
+                                <!-- 5.4.5.1. Encabezado de los planes de pago anticipado especiales. -->
                                 <h4 style="color: #006556; font-size: 1.05rem; margin-bottom: 12px; font-weight: bold; text-transform: uppercase; border-bottom: 1px solid #dcdcdc; padding-bottom: 6px;">Planes de Pago Anticipado Especiales</h4>
+
+                                <!-- 5.4.5.2. Lista los costos de los planes empresariales y convenios especiales. -->
                                 <ul style="list-style: none; padding: 0; margin: 0 0 15px 0; font-size: 0.92rem; color: #333; display: flex; flex-direction: column; gap: 12px; font-weight: 500;">
                                     <li style="display: flex; justify-content: space-between; align-items: center;">
                                         <span>Plan Básico o Cremación EMPRESARIAL:</span> 
@@ -175,6 +257,8 @@
                                     </li>
                                 </ul>
                             </div>
+
+                            <!-- 5.4.5.3. Indica que se deben consultar los requisitos vigentes con los promotores. -->
                             <div style="background: rgba(0, 101, 86, 0.08); padding: 10px; border-radius: 6px; text-align: center;">
                                 <p style="font-size: 0.82rem; color: #006556; margin: 0; font-weight: 600;">Pregunta a nuestros promotores por los requisitos vigentes para aplicar a estos costos especiales.</p>
                             </div>
@@ -183,11 +267,20 @@
                     </div>
                 </div>
 
-                <!-- Panel Inferior Unificado: Requisitos y Características -->
+                <!-- 5.5. REQUISITOS DE CONTRATACIÓN Y CARACTERÍSTICAS GENERALES -->
+                <!-- 5.5.1. Contenedor del panel inferior con dos apartados informativos. -->
                 <div style="background: rgba(255, 255, 255, 0.98); border-radius: 12px; padding: 25px; border: 2px solid rgba(0,0,0,0.2); box-shadow: 0 8px 25px rgba(0,0,0,0.2);">
+
+                    <!-- 5.5.2. Distribuye los requisitos y características en dos columnas. -->
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+
+                        <!-- 5.5.3. REQUISITOS DE CONTRATACIÓN -->
                         <div>
+
+                            <!-- 5.5.3.1. Título del apartado de requisitos. -->
                             <h4 style="color: #006556; margin-bottom: 12px; font-size: 1.1rem; border-bottom: 2px solid #006556; padding-bottom: 6px; font-weight: bold;">Requisitos de Contratación</h4>
+
+                            <!-- 5.5.3.2. Lista los documentos y condiciones necesarios para contratar. -->
                             <ul style="padding-left: 18px; color: #333; line-height: 1.5; font-size: 0.9rem; display: flex; flex-direction: column; gap: 6px; font-weight: 500;">
                                 <li>Ser mayor de edad.</li>
                                 <li>Elegir el plazo de pago deseado.</li>
@@ -195,8 +288,14 @@
                                 <li>Presentar INE, Constancia de Situación Fiscal, CURP, correo y teléfono.</li>
                             </ul>
                         </div>
+
+                        <!-- 5.5.4. CARACTERÍSTICAS GENERALES -->
                         <div>
+
+                            <!-- 5.5.4.1. Título del apartado de características. -->
                             <h4 style="color: #006556; margin-bottom: 12px; font-size: 1.1rem; border-bottom: 2px solid #006556; padding-bottom: 6px; font-weight: bold;">Características Generales</h4>
+
+                            <!-- 5.5.4.2. Describe las condiciones generales de los planes. -->
                             <ul style="padding-left: 18px; color: #333; line-height: 1.45; font-size: 0.88rem; display: flex; flex-direction: column; gap: 6px; font-weight: 500;">
                                 <li>Si se requiere el servicio antes de liquidar, se cubre el saldo pendiente.</li>
                                 <li>Cancelación disponible con pena convencional del 10%.</li>
@@ -210,78 +309,131 @@
             </div>
         </div>
 
-        <!-- INSTALACIONES -->
+
+
+        <!-- 6. SECCIÓN DE INSTALACIONES -->
+        <!-- 6.1. Contiene las tarjetas informativas y fotografías de las instalaciones del velatorio. -->
         <div id="seccion-instalaciones" class="grupo-macro">
+
+            <!-- 6.1.1. Título principal de la sección. -->
             <h2 class="titulo-seccion" style="font-size: 2.2rem; color: #ffffff; text-shadow: 1px 2px 6px rgba(0,0,0,0.8); text-align: center;">Instalaciones</h2>
             
+            <!-- 6.2. CARRUSEL DE INSTALACIONES -->
+            <!-- 6.2.1. Contenedor general del carrusel. Define su ancho y la posición de los controles laterales. -->
             <div id="carrusel-instalaciones-wrapper" style="position: relative; max-width: 520px; margin: 0 auto; padding: 0 50px;">
+
+                <!-- 6.2.2. Espacio donde se generan los indicadores para identificar la tarjeta seleccionada. -->
                 <div class="carrusel-indicadores" id="indicadores-instalaciones"></div>
+
+                <!-- 6.2.3. Área que oculta las tarjetas que se encuentran fuera del espacio visible del carrusel. -->
                 <div style="overflow: hidden; width: 100%;">
+
+                    <!-- 6.2.4. Contenedor que agrupa las tarjetas y permite desplazarlas horizontalmente. -->
                     <div class="items-instalacion-track" style="display: flex; transition: transform 0.35s ease-in-out; width: 100%; align-items: stretch;">
                         
-                        <!-- Capillas -->
+                        <!-- 6.3. TARJETA DE CAPILLAS -->
+                        <!-- 6.3.1. Contenedor de la tarjeta correspondiente a las capillas de velación. -->
                         <div class="item-instalacion" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                             <div class="grid-tarjetas tarjeta-centrada" style="margin: 0 auto; display: flex; flex: 1; width: 100%;"> 
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
+
+                                        <!-- 6.3.2. GALERÍA DE IMÁGENES DE CAPILLAS -->
+                                        <!-- 6.3.2.1. Muestra la imagen principal y contiene las rutas de las fotografías de la galería. -->
                                         <div class="carrusel-tarjeta">
                                             <img src="MULTIMEDIA/IMAGENES/INSTALACIONES/CAPILLAS/C_01.JPG" alt="Capillas de Velación" class="carrusel-img" 
                                                 data-galeria="MULTIMEDIA/IMAGENES/INSTALACIONES/CAPILLAS/C_01.JPG, MULTIMEDIA/IMAGENES/INSTALACIONES/CAPILLAS/C_02.JPG, MULTIMEDIA/IMAGENES/INSTALACIONES/CAPILLAS/C_03.JPG, MULTIMEDIA/IMAGENES/INSTALACIONES/CAPILLAS/C_04.JPG, MULTIMEDIA/IMAGENES/INSTALACIONES/CAPILLAS/C_05.JPG, MULTIMEDIA/IMAGENES/INSTALACIONES/CAPILLAS/C_06.JPG, MULTIMEDIA/IMAGENES/INSTALACIONES/CAPILLAS/C_07.JPG, MULTIMEDIA/IMAGENES/INSTALACIONES/CAPILLAS/C_08.JPG, MULTIMEDIA/IMAGENES/INSTALACIONES/CAPILLAS/C_09.JPG, MULTIMEDIA/IMAGENES/INSTALACIONES/CAPILLAS/C_10.JPG">
                                         </div>
+
+                                        <!-- 6.3.2.2. Nombre de la instalación. -->
                                         <h3>Capillas de Velación</h3>
+
+                                        <!-- 6.3.2.3. Descripción de la instalación. -->
                                         <p>Espacios confortables y tranquilos para recibir a familiares y amigos cercanos.</p>
                                     </div>
+
+                                    <!-- 6.3.3. Mensaje de asesoría y consulta del servicio. -->
                                     <p class="info-asesoria">Cotización y detalles directamente con nuestros promotores</p>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Oratorio -->
+                        <!-- 6.4. TARJETA DE ORATORIO -->
+                        <!-- 6.4.1. Contenedor de la tarjeta correspondiente al oratorio. -->
                         <div class="item-instalacion" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                             <div class="grid-tarjetas tarjeta-centrada" style="margin: 0 auto; display: flex; flex: 1; width: 100%;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
+
+                                        <!-- 6.4.2. GALERÍA DE IMÁGENES DEL ORATORIO -->
+                                        <!-- 6.4.2.1. Muestra la imagen principal y contiene las rutas de las fotografías de la galería. -->
                                         <div class="carrusel-tarjeta">
                                             <img src="MULTIMEDIA/IMAGENES/INSTALACIONES/ORATORIO/O_01.JPG" alt="Oratorio" class="carrusel-img" 
                                                 data-galeria="MULTIMEDIA/IMAGENES/INSTALACIONES/ORATORIO/O_01.JPG, MULTIMEDIA/IMAGENES/INSTALACIONES/ORATORIO/O_02.JPG, MULTIMEDIA/IMAGENES/INSTALACIONES/ORATORIO/O_03.JPG, MULTIMEDIA/IMAGENES/INSTALACIONES/ORATORIO/O_04.JPG, MULTIMEDIA/IMAGENES/INSTALACIONES/ORATORIO/O_05.JPG">
                                         </div>
+
+                                        <!-- 6.4.2.2. Nombre de la instalación. -->
                                         <h3>Oratorio</h3>
+
+                                        <!-- 6.4.2.3. Descripción de la instalación. -->
                                         <p>Un espacio dedicado a la reflexión y el recogimiento espiritual.</p>
                                     </div>
+
+                                    <!-- 6.4.3. Mensaje de asesoría y consulta del servicio. -->
                                     <p class="info-asesoria">Cotización y detalles directamente con nuestros promotores</p>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Estancia Infantil -->
+                        <!-- 6.5. TARJETA DE ESTANCIA INFANTIL -->
+                        <!-- 6.5.1. Contenedor de la tarjeta correspondiente a la estancia infantil. -->
                         <div class="item-instalacion" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                             <div class="grid-tarjetas tarjeta-centrada" style="margin: 0 auto; display: flex; flex: 1; width: 100%;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
+
+                                        <!-- 6.5.2. GALERÍA DE IMÁGENES DE LA ESTANCIA INFANTIL -->
+                                        <!-- 6.5.2.1. Muestra la imagen principal y contiene las rutas de las fotografías de la galería. -->
                                         <div class="carrusel-tarjeta">
                                             <img src="MULTIMEDIA/IMAGENES/INSTALACIONES/ESTANCIA_INFANTIL/EI_01.JPG" alt="Estancia Infantil" class="carrusel-img" 
                                                 data-galeria="MULTIMEDIA/IMAGENES/INSTALACIONES/ESTANCIA_INFANTIL/EI_01.JPG, MULTIMEDIA/IMAGENES/INSTALACIONES/ESTANCIA_INFANTIL/EI_02.JPG, MULTIMEDIA/IMAGENES/INSTALACIONES/ESTANCIA_INFANTIL/EI_03.JPG, MULTIMEDIA/IMAGENES/INSTALACIONES/ESTANCIA_INFANTIL/EI_04.JPG, MULTIMEDIA/IMAGENES/INSTALACIONES/ESTANCIA_INFANTIL/EI_05.JPG, MULTIMEDIA/IMAGENES/INSTALACIONES/ESTANCIA_INFANTIL/EI_06.JPG, MULTIMEDIA/IMAGENES/INSTALACIONES/ESTANCIA_INFANTIL/EI_07.JPG">
                                         </div>
+
+                                        <!-- 6.5.2.2. Nombre de la instalación. -->
                                         <h3>Estancia Infantil</h3>
+
+                                        <!-- 6.5.2.3. Descripción de la instalación. -->
                                         <p>Área segura y acondicionada para el cuidado y entretenimiento de los más pequeños.</p>
                                     </div>
+
+                                    <!-- 6.5.3. Mensaje de asesoría y consulta del servicio. -->
                                     <p class="info-asesoria">Cotización y detalles directamente con nuestros promotores</p>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Cafetería -->
+                        <!-- 6.6. TARJETA DE CAFETERÍA -->
+                        <!-- 6.6.1. Contenedor de la tarjeta correspondiente a la cafetería. -->
                         <div class="item-instalacion" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                             <div class="grid-tarjetas tarjeta-centrada" style="margin: 0 auto; display: flex; flex: 1; width: 100%;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
+
+                                        <!-- 6.6.2. GALERÍA DE IMÁGENES DE LA CAFETERÍA -->
+                                        <!-- 6.6.2.1. Muestra la imagen principal y contiene las rutas de las fotografías de la galería. -->
                                         <div class="carrusel-tarjeta">
                                             <img src="MULTIMEDIA/IMAGENES/INSTALACIONES/CAFETERIA/CAF-01.png" alt="Cafetería" class="carrusel-img" 
                                                 data-galeria="MULTIMEDIA/IMAGENES/INSTALACIONES/CAFETERIA/CAF-01.png, MULTIMEDIA/IMAGENES/INSTALACIONES/CAFETERIA/CAF-02.png, MULTIMEDIA/IMAGENES/INSTALACIONES/CAFETERIA/CAF-03.png, MULTIMEDIA/IMAGENES/INSTALACIONES/CAFETERIA/CAF-04.jpg, MULTIMEDIA/IMAGENES/INSTALACIONES/CAFETERIA/CAF-05.jpg, MULTIMEDIA/IMAGENES/INSTALACIONES/CAFETERIA/CAF-06.jpg, MULTIMEDIA/IMAGENES/INSTALACIONES/CAFETERIA/CAF-07.jpg">
                                         </div>
+
+                                        <!-- 6.6.2.2. Nombre de la instalación. -->
                                         <h3>Cafetería</h3>
+
+                                        <!-- 6.6.2.3. Descripción del servicio. -->
                                         <p>Servicio de alimentos y bebidas.</p>
                                     </div>
+
+                                    <!-- 6.6.3. Información sobre el tipo de consumo. -->
                                     <p class="info-asesoria">Consumo a la carta</p>
                                 </div>
                             </div>
@@ -290,63 +442,104 @@
                     </div>
                 </div>
 
-                <button class="btn-inst-prev" style="position: absolute; top: 50%; transform: translateY(-50%); left: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">&#10094;</button>
-                <button class="btn-inst-next" style="position: absolute; top: 50%; transform: translateY(-50%); right: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">&#10095;</button>
-            </div>
-        </div> 
+                <!-- 6.7. CONTROLES DE NAVEGACIÓN DEL CARRUSEL -->
+                <!-- 6.7.1. Botón para retroceder a la instalación anterior. -->
+                <button class="btn-inst-prev" style="position: absolute; top: 50%; transform: translateY(-50%); left: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">❮</button>
 
-        <!-- ATAÚDES -->
+                <!-- 6.7.2. Botón para avanzar a la siguiente instalación. -->
+                <button class="btn-inst-next" style="position: absolute; top: 50%; transform: translateY(-50%); right: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">❯</button>
+            </div>
+        </div>
+
+
+
+        <!-- 7. CATÁLOGO DE ATAÚDES -->
+        <!-- 7.1. Contiene las categorías y los modelos de ataúdes disponibles en el catálogo. -->
         <div id="seccion-ataudes" class="grupo-macro" style="display: none;">
+
             <div style="padding: 1rem 0;">
+
+                <!-- 7.2. TÍTULO PRINCIPAL DE LA SECCIÓN -->
+                <!-- 7.2.1. Texto que identifica el apartado del catálogo de ataúdes. -->
                 <h2 class="titulo-seccion" style="color: #ffffff; text-shadow: 1px 2px 6px rgba(0,0,0,0.8);">Catálogo de Ataúdes</h2>
-                
+
+                <!-- 7.3. FILTROS DE CATEGORÍAS -->
+                <!-- 7.3.1. Permite seleccionar la categoría de ataúdes que se desea consultar. -->
                 <div class="filtros-catalogo">
+
+                    <!-- 7.3.2. Botón para mostrar los modelos de gama alta. -->
                     <button class="btn-filtro-ataud btn-filtro activo" data-filtro="alta">Gama Alta</button>
+
+                    <!-- 7.3.3. Botón para mostrar los modelos de gama media. -->
                     <button class="btn-filtro-ataud btn-filtro" data-filtro="media">Gama Media</button>
+
+                    <!-- 7.3.4. Botón para mostrar los modelos de gama básica. -->
                     <button class="btn-filtro-ataud btn-filtro" data-filtro="baja">Gama Básica</button>
+
+                    <!-- 7.3.5. Botón para mostrar los modelos infantiles. -->
                     <button class="btn-filtro-ataud btn-filtro" data-filtro="pequenas">Infantiles</button>
+
+                    <!-- 7.3.6. Botón para mostrar los modelos de talla grande. -->
                     <button class="btn-filtro-ataud btn-filtro" data-filtro="grandes">Talla Grande</button>
                 </div>
 
-                <!-- GAMA ALTA -->
+                <!-- 7.4. CATEGORÍA: GAMA ALTA -->
+                <!-- 7.4.1. Contenedor del carrusel de ataúdes de gama alta. -->
+                <!-- 7.4.2. El atributo data-categoria identifica la categoría utilizada por los filtros. -->
+                <!-- 7.4.3. Para agregar o quitar modelos, se deben modificar los elementos que contiene este carrusel. -->
                 <div id="carrusel-gamaalta-wrapper" class="tarjeta-catalogo seccion-ataud-item" data-categoria="alta" style="position: relative; max-width: 520px; margin: 0 auto 20px auto; padding: 0 50px; display: none;">
+
+                    <!-- 7.4.4. Espacio donde JavaScript genera los indicadores de posición del carrusel. -->
                     <div class="carrusel-indicadores" id="indicadores-gamaalta"></div>
+
+                    <!-- 7.4.5. Área que oculta las tarjetas que no se encuentran en la posición visible. -->
                     <div style="overflow: hidden; width: 100%;">
+
+                        <!-- 7.4.6. Contenedor que agrupa los modelos y permite desplazarlos horizontalmente. -->
                         <div class="items-gamaalta-track">
-                            
-                            <!-- MODELO 1 -->
+
+                            <!-- 7.4.7. MODELO 1 -->
                             <div class="item-gamaalta" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
+
+                                        <!-- 7.4.7.1. IMÁGENES DEL MODELO -->
+                                        <!-- 7.4.7.1.1. La ruta de src indica la imagen principal. data-galeria contiene las imágenes adicionales que forman la galería. -->
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M01/AGA01-1.png" alt="Gama Alta 1" class="carrusel-img" 
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M01/AGA01-1.png" alt="Gama Alta 1" class="carrusel-img"
                                                 data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M01/AGA01-1.png, 
-                                                MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M01/AGA01-2.png, 
-                                                MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M01/AGA01-3.png, 
-                                                MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M01/AGA01-4.png">
+                                                        MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M01/AGA01-2.png, 
+                                                        MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M01/AGA01-3.png, 
+                                                        MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M01/AGA01-4.png">
                                         </div>
+
+                                        <!-- 7.4.7.2. Nombre y descripción del modelo. -->
                                         <h3>Ataúd de Gama Alta - Modelo 1</h3>
                                         <p>Elegancia superior con detalles artesanales y materiales selectos.</p>
                                     </div>
+
+                                    <!-- 7.4.7.3. Información de consulta y precio. -->
                                     <div>
                                         <p class="info-asesoria">Consultar</p>
+
+                                        <!-- 7.4.7.4. Enlace a la página de contactos. El texto del enlace muestra el precio del modelo. -->
                                         <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$13,432.80</a>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- MODELO 2 -->
+                            <!-- 7.4.8. MODELO 2 -->
                             <div class="item-gamaalta" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M02/AGA02-1.png" alt="Gama Alta 2" class="carrusel-img" 
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M02/AGA02-1.png" alt="Gama Alta 2" class="carrusel-img"
                                                 data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M02/AGA02-1.png, 
-                                                MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M02/AGA02-2.png, 
-                                                MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M02/AGA02-3.png, 
-                                                MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M02/AGA02-4.png, 
-                                                MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M02/AGA02-5.png, 
-                                                MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M02/AGA02-6.png">
+                                                        MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M02/AGA02-2.png, 
+                                                        MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M02/AGA02-3.png, 
+                                                        MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M02/AGA02-4.png, 
+                                                        MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M02/AGA02-5.png, 
+                                                        MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M02/AGA02-6.png">
                                         </div>
                                         <h3>Ataúd de Gama Alta - Modelo 2</h3>
                                         <p>Elegancia superior con detalles artesanales y materiales selectos.</p>
@@ -358,16 +551,16 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO 3 -->
+                            <!-- 7.4.9. MODELO 3 -->
                             <div class="item-gamaalta" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M03/AGA03-1.png" alt="Gama Alta 3" class="carrusel-img" 
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M03/AGA03-1.png" alt="Gama Alta 3" class="carrusel-img"
                                                 data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M03/AGA03-1.png, 
-                                                MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M03/AGA03-2.png, 
-                                                MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M03/AGA03-3.png, 
-                                                MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M03/AGA03-4.png">
+                                                        MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M03/AGA03-2.png, 
+                                                        MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M03/AGA03-3.png, 
+                                                        MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M03/AGA03-4.png">
                                         </div>
                                         <h3>Ataúd de Gama Alta - Modelo 3</h3>
                                         <p>Elegancia superior con detalles artesanales y materiales selectos.</p>
@@ -379,16 +572,16 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO 4 -->
+                            <!-- 7.4.10. MODELO 4 -->
                             <div class="item-gamaalta" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M04/AGA04-1.png" alt="Gama Alta 4" class="carrusel-img" 
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M04/AGA04-1.png" alt="Gama Alta 4" class="carrusel-img"
                                                 data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M04/AGA04-1.png, 
-                                                MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M04/AGA04-2.png, 
-                                                MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M04/AGA04-3.png, 
-                                                MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M04/AGA04-4.png">
+                                                        MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M04/AGA04-2.png, 
+                                                        MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M04/AGA04-3.png, 
+                                                        MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/M04/AGA04-4.png">
                                         </div>
                                         <h3>Ataúd de Gama Alta - Modelo 4</h3>
                                         <p>Elegancia superior con detalles artesanales y materiales selectos.</p>
@@ -400,17 +593,17 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO GRANDE - GAMA ALTA MODELO 3 -->
+                            <!-- 7.4.11. MODELO DE TALLA GRANDE - GAMA ALTA -->
                             <div class="item-gamaalta" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/TG/TG01-1.png" 
-                                            alt="Tallas Grandes Gama Alta" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/TG/TG01-1.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/TG/TG01-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/TG/TG01-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/TG/TG01-4.png">
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/TG/TG01-1.png"
+                                                alt="Tallas Grandes Gama Alta" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/TG/TG01-1.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/TG/TG01-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/TG/TG01-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/TG/TG01-4.png">
                                         </div>
                                         <h3>Talla Grande - Gama Alta</h3>
                                         <p>Modelo de dimensiones amplias diseñado para brindar mayor espacio y comodidad con acabados esenciales.</p>
@@ -424,26 +617,31 @@
 
                         </div>
                     </div>
-                    <button class="btn-ga-prev" style="position: absolute; top: 50%; transform: translateY(-50%); left: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">&#10094;</button>
-                    <button class="btn-ga-next" style="position: absolute; top: 50%; transform: translateY(-50%); right: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">&#10095;</button>
+
+                    <!-- 7.4.12. BOTONES DE NAVEGACIÓN -->
+                    <!-- 7.4.12.1. Permiten avanzar o retroceder entre los modelos del carrusel. -->
+                    <button class="btn-ga-prev" style="position: absolute; top: 50%; transform: translateY(-50%); left: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">❮</button>
+                    <button class="btn-ga-next" style="position: absolute; top: 50%; transform: translateY(-50%); right: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">❯</button>
                 </div>
 
-                <!-- GAMA MEDIA -->
+                <!-- 7.5. CATEGORÍA: GAMA MEDIA -->
+                <!-- 7.5.1. Contenedor del carrusel de ataúdes de gama media. -->
+                <!-- 7.5.2. Cada elemento item-gamamedia representa un modelo diferente. -->
                 <div id="carrusel-gamamedia-wrapper" class="tarjeta-catalogo seccion-ataud-item" data-categoria="media" style="position: relative; max-width: 520px; margin: 0 auto 20px auto; padding: 0 50px; display: none;">
                     <div class="carrusel-indicadores" id="indicadores-gamamedia"></div>
                     <div style="overflow: hidden; width: 100%;">
                         <div class="items-gamamedia-track">
-                            
-                            <!-- MODELO 1 -->
+
+                            <!-- 7.5.3. MODELO 1 -->
                             <div class="item-gamamedia" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M01/AGM01-1.png" 
-                                            alt="Gama Media 1" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M01/AGM01-1.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M01/AGM01-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M01/AGM01-3.png">
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M01/AGM01-1.png"
+                                                alt="Gama Media 1" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M01/AGM01-1.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M01/AGM01-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M01/AGM01-3.png">
                                         </div>
                                         <h3>Ataúd Gama Media - Modelo 1</h3>
                                         <p>Diseño tradicional sólido con excelentes acabados y confort visual.</p>
@@ -455,17 +653,17 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO 2 -->
+                            <!-- 7.5.4. MODELO 2 -->
                             <div class="item-gamamedia" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M02/AGM02-1.png" 
-                                            alt="Gama Media 2" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M02/AGM02-1.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M02/AGM02-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M02/AGM02-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M02/AGM02-4.png">
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M02/AGM02-1.png"
+                                                alt="Gama Media 2" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M02/AGM02-1.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M02/AGM02-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M02/AGM02-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M02/AGM02-4.png">
                                         </div>
                                         <h3>Ataúd Gama Media - Modelo 2</h3>
                                         <p>Diseño tradicional sólido con excelentes acabados y confort visual.</p>
@@ -477,17 +675,17 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO 3 -->
+                            <!-- 7.5.5. MODELO 3 -->
                             <div class="item-gamamedia" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M03/AGM03-1.png" 
-                                            alt="Gama Media 3" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M03/AGM03-1.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M03/AGM03-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M03/AGM03-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M03/AGM03-4.png">
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M03/AGM03-1.png"
+                                                alt="Gama Media 3" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M03/AGM03-1.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M03/AGM03-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M03/AGM03-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M03/AGM03-4.png">
                                         </div>
                                         <h3>Ataúd Gama Media - Modelo 3</h3>
                                         <p>Diseño tradicional sólido con excelentes acabados y confort visual.</p>
@@ -499,17 +697,17 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO 4 -->
+                            <!-- 7.5.6. MODELO 4 -->
                             <div class="item-gamamedia" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M04/AGM04-1.png" 
-                                            alt="Gama Media 4" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M04/AGM04-1.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M04/AGM04-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M04/AGM04-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M04/AGM04-4.png">
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M04/AGM04-1.png"
+                                                alt="Gama Media 4" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M04/AGM04-1.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M04/AGM04-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M04/AGM04-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M04/AGM04-4.png">
                                         </div>
                                         <h3>Ataúd Gama Media - Modelo 4</h3>
                                         <p>Diseño tradicional sólido con excelentes acabados y confort visual.</p>
@@ -521,17 +719,17 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO 5 -->
+                            <!-- 7.5.7. MODELO 5 -->
                             <div class="item-gamamedia" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M05/AGM05-1.png" 
-                                            alt="Gama Media 5" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M05/AGM05-1.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M05/AGM05-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M05/AGM05-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M05/AGM05-4.png">
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M05/AGM05-1.png"
+                                                alt="Gama Media 5" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M05/AGM05-1.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M05/AGM05-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M05/AGM05-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M05/AGM05-4.png">
                                         </div>
                                         <h3>Ataúd Gama Media - Modelo 5</h3>
                                         <p>Diseño tradicional sólido con excelentes acabados y confort visual.</p>
@@ -543,17 +741,17 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO 6 -->
+                            <!-- 7.5.8. MODELO 6 -->
                             <div class="item-gamamedia" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
                                             <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M06/AGM06-1.png"
-                                            alt="Gama Media 6" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M06/AGM06-1.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M06/AGM06-2.png,
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M06/AGM06-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M06/AGM06-4.png">
+                                                alt="Gama Media 6" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M06/AGM06-1.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M06/AGM06-2.png,
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M06/AGM06-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M06/AGM06-4.png">
                                         </div>
                                         <h3>Ataúd Gama Media - Modelo 6</h3>
                                         <p>Diseño tradicional sólido con excelentes acabados y confort visual.</p>
@@ -565,17 +763,17 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO 7 -->
+                            <!-- 7.5.9. MODELO 7 -->
                             <div class="item-gamamedia" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M07/AGM07-1.png" 
-                                            alt="Gama Media 7" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M07/AGM07-1.png,
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M07/AGM07-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M07/AGM07-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M07/AGM07-4.png">
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M07/AGM07-1.png"
+                                                alt="Gama Media 7" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M07/AGM07-1.png,
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M07/AGM07-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M07/AGM07-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M07/AGM07-4.png">
                                         </div>
                                         <h3>Ataúd Gama Media - Modelo 7</h3>
                                         <p>Diseño tradicional sólido con excelentes acabados y confort visual.</p>
@@ -587,17 +785,17 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO 8 -->
+                            <!-- 7.5.10. MODELO 8 -->
                             <div class="item-gamamedia" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M08/AGM08-1.png" 
-                                            alt="Gama Media 8" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M08/AGM08-1.png,
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M08/AGM08-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M08/AGM08-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M08/AGM08-4.png">
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M08/AGM08-1.png"
+                                                alt="Gama Media 8" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M08/AGM08-1.png,
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M08/AGM08-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M08/AGM08-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M08/AGM08-4.png">
                                         </div>
                                         <h3>Ataúd Gama Media - Modelo 8</h3>
                                         <p>Diseño tradicional sólido con excelentes acabados y confort visual.</p>
@@ -609,17 +807,17 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO 9 -->
+                            <!-- 7.5.11. MODELO 9 -->
                             <div class="item-gamamedia" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M09/AGM09-1.png" 
-                                            alt="Gama Media 9" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M09/AGM09-1.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M09/AGM09-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M09/AGM09-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M09/AGM09-4.png">
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M09/AGM09-1.png"
+                                                alt="Gama Media 9" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M09/AGM09-1.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M09/AGM09-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M09/AGM09-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M09/AGM09-4.png">
                                         </div>
                                         <h3>Ataúd Gama Media - Modelo 9</h3>
                                         <p>Diseño tradicional sólido con excelentes acabados y confort visual.</p>
@@ -631,17 +829,17 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO 10 -->
+                            <!-- 7.5.12. MODELO 10 -->
                             <div class="item-gamamedia" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M10/AGM10-1.png" 
-                                            alt="Gama Media 10" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M10/AGM10-1.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M10/AGM10-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M10/AGM10-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M10/AGM10-4.png">
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M10/AGM10-1.png"
+                                                alt="Gama Media 10" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M10/AGM10-1.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M10/AGM10-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M10/AGM10-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/M10/AGM10-4.png">
                                         </div>
                                         <h3>Ataúd Gama Media - Modelo 10</h3>
                                         <p>Diseño tradicional sólido con excelentes acabados y confort visual.</p>
@@ -653,17 +851,17 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO GRANDE - GAMA MEDIA MODELO 1 -->
+                            <!-- 7.5.13. MODELO DE TALLA GRANDE - GAMA MEDIA -->
                             <div class="item-gamamedia" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/TG/TG03-1.png" 
-                                            alt="Tallas Grandes Gama Media" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/TG/TG03-1.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/TG/TG03-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/TG/TG03-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/TG/TG03-4.png">
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/TG/TG03-1.png"
+                                                alt="Tallas Grandes Gama Media" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/TG/TG03-1.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/TG/TG03-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/TG/TG03-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/TG/TG03-4.png">
                                         </div>
                                         <h3>Ataúd Grande - Gama Media</h3>
                                         <p>Modelo de dimensiones amplias diseñado para brindar mayor espacio y comodidad con acabados esenciales.</p>
@@ -677,28 +875,30 @@
 
                         </div>
                     </div>
-                    <button class="btn-gm-prev" style="position: absolute; top: 50%; transform: translateY(-50%); left: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">&#10094;</button>
-                    <button class="btn-gm-next" style="position: absolute; top: 50%; transform: translateY(-50%); right: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">&#10095;</button>
+
+                    <!-- 7.5.14. BOTONES PARA AVANZAR O RETROCEDER ENTRE LOS MODELOS. -->
+                    <button class="btn-gm-prev" style="position: absolute; top: 50%; transform: translateY(-50%); left: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">❮</button>
+                    <button class="btn-gm-next" style="position: absolute; top: 50%; transform: translateY(-50%); right: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">❯</button>
                 </div>
 
-                <!-- GAMA BAJA -->
+                <!-- 7.6. CATEGORÍA: GAMA BÁSICA -->
+                <!-- 7.6.1. Contenedor del carrusel de ataúdes de gama básica. -->
                 <div id="carrusel-gamabaja-wrapper" class="tarjeta-catalogo seccion-ataud-item" data-categoria="baja" style="position: relative; max-width: 520px; margin: 0 auto 20px auto; padding: 0 50px;">
                     <div class="carrusel-indicadores" id="indicadores-gamabaja"></div>
                     <div style="overflow: hidden; width: 100%;">
                         <div class="items-gamabaja-track" style="display: flex; transition: transform 0.35s ease-in-out; width: 100%; align-items: stretch;">
-                            
-                            <!-- MODELO 1 -->
+
+                            <!-- 7.6.2. MODELO 1 -->
                             <div class="item-gamabaja" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
-                                        
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M01/AGB01-1.png" 
-                                            alt="Gama Baja 1" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M01/AGB01-1.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M01/AGB01-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M01/AGB01-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M01/AGB01-4.png">
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M01/AGB01-1.png"
+                                                alt="Gama Baja 1" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M01/AGB01-1.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M01/AGB01-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M01/AGB01-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M01/AGB01-4.png">
                                         </div>
                                         <h3>Ataúd Económico - Modelo 1</h3>
                                         <p>Opción accesible y digna, cumpliendo con los estándares esenciales.</p>
@@ -710,17 +910,17 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO 2 -->
+                            <!-- 7.6.3. MODELO 2 -->
                             <div class="item-gamabaja" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M02/AGB02-1.png" 
-                                            alt="Gama Baja 2" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M02/AGB02-1.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M02/AGB02-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M02/AGB02-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M02/AGB02-4.png">
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M02/AGB02-1.png"
+                                                alt="Gama Baja 2" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M02/AGB02-1.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M02/AGB02-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M02/AGB02-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M02/AGB02-4.png">
                                         </div>
                                         <h3>Ataúd Económico - Modelo 2</h3>
                                         <p>Opción accesible y digna, cumpliendo con los estándares esenciales.</p>
@@ -732,17 +932,17 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO 3 -->
+                            <!-- 7.6.4. MODELO 3 -->
                             <div class="item-gamabaja" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M03/AGB03-1.png" 
-                                            alt="Gama Baja 3" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M03/AGB03-1.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M03/AGB03-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M03/AGB03-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M03/AGB03-4.png">
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M03/AGB03-1.png"
+                                                alt="Gama Baja 3" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M03/AGB03-1.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M03/AGB03-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M03/AGB03-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/M03/AGB03-4.png">
                                         </div>
                                         <h3>Ataúd Económico Modelo 3</h3>
                                         <p>Opción accesible y digna, cumpliendo con los estándares esenciales.</p>
@@ -754,17 +954,17 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO GRANDE - GAMA BAJA MODELO 1 -->
+                            <!-- 7.6.5. MODELO DE TALLA GRANDE - GAMA BÁSICA -->
                             <div class="item-gamabaja" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
                                             <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/TG/TG02-1.png"
-                                            alt="Tallas Grandes Gama Baja" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/TG/TG02-1.png,
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/TG/TG02-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/TG/TG02-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/TG/TG02-4.png">
+                                                alt="Tallas Grandes Gama Baja" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/TG/TG02-1.png,
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/TG/TG02-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/TG/TG02-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/TG/TG02-4.png">
                                         </div>
                                         <h3>Ataúd Grande - Gama Baja</h3>
                                         <p>Modelo de dimensiones amplias diseñado para brindar mayor espacio y comodidad con acabados esenciales.</p>
@@ -778,27 +978,30 @@
 
                         </div>
                     </div>
-                    <button class="btn-gb-prev" style="position: absolute; top: 50%; transform: translateY(-50%); left: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">&#10094;</button>
-                    <button class="btn-gb-next" style="position: absolute; top: 50%; transform: translateY(-50%); right: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">&#10095;</button>
+
+                    <!-- 7.6.6. BOTONES PARA AVANZAR O RETROCEDER ENTRE LOS MODELOS. -->
+                    <button class="btn-gb-prev" style="position: absolute; top: 50%; transform: translateY(-50%); left: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">❮</button>
+                    <button class="btn-gb-next" style="position: absolute; top: 50%; transform: translateY(-50%); right: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">❯</button>
                 </div>
 
-                <!-- TALLAS PEQUEÑAS -->
+                <!-- 7.7. CATEGORÍA: TALLAS PEQUEÑAS -->
+                <!-- 7.7.1. Contenedor del carrusel de ataúdes infantiles. -->
                 <div id="carrusel-tallaspequenas-wrapper" class="tarjeta-catalogo seccion-ataud-item" data-categoria="pequenas" style="position: relative; max-width: 520px; margin: 0 auto 20px auto; padding: 0 50px; display: none;">
                     <div class="carrusel-indicadores" id="indicadores-tallaspequenas"></div>
                     <div style="overflow: hidden; width: 100%;">
                         <div class="items-tallaspequenas-track" style="display: flex; transition: transform 0.35s ease-in-out; width: 100%; align-items: stretch;">
-                            
-                            <!-- MODELO 1 -->
+
+                            <!-- 7.7.2. MODELO 1 -->
                             <div class="item-tallaspequenas" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP01/TP01-1.png" 
-                                            alt="Tallas Pequeñas TP01" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP01/TP01-1.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP01/TP01-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP01/TP01-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP01/TP01-4.png">
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP01/TP01-1.png"
+                                                alt="Tallas Pequeñas TP01" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP01/TP01-1.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP01/TP01-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP01/TP01-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP01/TP01-4.png">
                                         </div>
                                         <h3>Ataúd Pequeño - Modelo 1</h3>
                                         <p>Diseño especial infantil con detalles estéticos cuidados.</p>
@@ -810,17 +1013,17 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO 2 -->
+                            <!-- 7.7.3. MODELO 2 -->
                             <div class="item-tallaspequenas" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP02/TP02-1.png" 
-                                            alt="Tallas Pequeñas TP02" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP02/TP02-1.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP02/TP02-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP02/TP02-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP02/TP02-4.png">
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP02/TP02-1.png"
+                                                alt="Tallas Pequeñas TP02" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP02/TP02-1.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP02/TP02-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP02/TP02-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP02/TP02-4.png">
                                         </div>
                                         <h3>Ataúd Pequeño - Modelo 2</h3>
                                         <p>Diseño especial infantil con detalles estéticos cuidados.</p>
@@ -832,17 +1035,17 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO 3 (TP03) -->
+                            <!-- 7.7.4. MODELO 3 -->
                             <div class="item-tallaspequenas" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP03/TP03-1.png" 
-                                            alt="Tallas Pequeñas TP03" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP03/TP03-1.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP03/TP03-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP03/TP03-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP03/TP03-4.png">
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP03/TP03-1.png"
+                                                alt="Tallas Pequeñas TP03" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP03/TP03-1.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP03/TP03-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP03/TP03-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP03/TP03-4.png">
                                         </div>
                                         <h3>Ataúd Pequeñas - Modelo 3</h3>
                                         <p>Diseño especial infantil con detalles estéticos cuidados.</p>
@@ -854,17 +1057,17 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO 4 -->
+                            <!-- 7.7.5. MODELO 4 -->
                             <div class="item-tallaspequenas" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP04/TP04-1.png" 
-                                            alt="Tallas Pequeñas TP04" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP04/TP04-1.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP04/TP04-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP04/TP04-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP04/TP04-4.png">
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP04/TP04-1.png"
+                                                alt="Tallas Pequeñas TP04" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP04/TP04-1.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP04/TP04-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP04/TP04-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP04/TP04-4.png">
                                         </div>
                                         <h3>Ataúd Pequeño - Modelo 4</h3>
                                         <p>Diseño especial infantil con detalles estéticos cuidados.</p>
@@ -876,17 +1079,17 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO 5 -->
+                            <!-- 7.7.6. MODELO 5 -->
                             <div class="item-tallaspequenas" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP05/TP05-1.png" 
-                                            alt="Tallas Pequeñas TP05" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP05/TP05-1.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP05/TP05-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP05/TP05-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP05/TP05-4.png">
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP05/TP05-1.png"
+                                                alt="Tallas Pequeñas TP05" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP05/TP05-1.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP05/TP05-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP05/TP05-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP05/TP05-4.png">
                                         </div>
                                         <h3>Ataúd Pequeño - Modelo 5</h3>
                                         <p>Diseño especial infantil con detalles estéticos cuidados.</p>
@@ -898,17 +1101,17 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO 6 -->
+                            <!-- 7.7.7. MODELO 6 -->
                             <div class="item-tallaspequenas" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP06/TP06-1.png" 
-                                            alt="Tallas Pequeñas TP06" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP06/TP06-1.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP06/TP06-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP06/TP06-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP06/TP06-4.png">
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP06/TP06-1.png"
+                                                alt="Tallas Pequeñas TP06" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP06/TP06-1.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP06/TP06-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP06/TP06-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/TALLAS_PEQUENAS/TP06/TP06-4.png">
                                         </div>
                                         <h3>Ataúd Pequeño - Modelo 6</h3>
                                         <p>Diseño especial infantil con detalles estéticos cuidados.</p>
@@ -922,27 +1125,30 @@
 
                         </div>
                     </div>
-                    <button class="btn-tp-prev" style="position: absolute; top: 50%; transform: translateY(-50%); left: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">&#10094;</button>
-                    <button class="btn-tp-next" style="position: absolute; top: 50%; transform: translateY(-50%); right: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">&#10095;</button>
+
+                    <!-- 7.7.8. BOTONES PARA AVANZAR O RETROCEDER ENTRE LOS MODELOS. -->
+                    <button class="btn-tp-prev" style="position: absolute; top: 50%; transform: translateY(-50%); left: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">❮</button>
+                    <button class="btn-tp-next" style="position: absolute; top: 50%; transform: translateY(-50%); right: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">❯</button>
                 </div>
 
-                <!-- TALLAS GRANDES -->
+                <!-- 7.8. CATEGORÍA: TALLAS GRANDES -->
+                <!-- 7.8.1. Contenedor del carrusel que reúne los modelos de dimensiones amplias. -->
                 <div id="carrusel-tallasgrandes-wrapper" class="tarjeta-catalogo seccion-ataud-item" data-categoria="grandes" style="position: relative; max-width: 520px; margin: 0 auto 20px auto; padding: 0 50px; display: none;">
                     <div class="carrusel-indicadores" id="indicadores-tallasgrandes"></div>
                     <div style="overflow: hidden; width: 100%;">
                         <div class="items-tallasgrandes-track" style="display: flex; transition: transform 0.35s ease-in-out; width: 100%; align-items: stretch;">
-                            
-                            <!-- MODELO GRANDE - GAMA BAJA MODELO 2 -->
+
+                            <!-- 7.8.2. MODELO DE TALLA GRANDE - GAMA BÁSICA -->
                             <div class="item-tallasgrandes" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
                                             <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/TG/TG02-1.png"
-                                            alt="Tallas Grandes Gama Baja" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/TG/TG02-1.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/TG/TG02-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/TG/TG02-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/TG/TG02-4.png">
+                                                alt="Tallas Grandes Gama Baja" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/TG/TG02-1.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/TG/TG02-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/TG/TG02-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/TG/TG02-4.png">
                                         </div>
                                         <h3>Ataúd Grande - Gama Baja</h3>
                                         <p>Modelo de dimensiones amplias diseñado para brindar mayor espacio y comodidad con acabados esenciales.</p>
@@ -954,17 +1160,17 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO GRANDE - GAMA MEDIA MODELO 1 -->
+                            <!-- 7.8.3. MODELO DE TALLA GRANDE - GAMA MEDIA -->
                             <div class="item-tallasgrandes" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/TG/TG03-1.png" 
-                                            alt="Tallas Grandes Gama Media" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/TG/TG03-1.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/TG/TG03-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/TG/TG03-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/TG/TG03-4.png">
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/TG/TG03-1.png"
+                                                alt="Tallas Grandes Gama Media" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/TG/TG03-1.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/TG/TG03-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/TG/TG03-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_MEDIA/TG/TG03-4.png">
                                         </div>
                                         <h3>Ataúd Grande - Gama Media</h3>
                                         <p>Modelo de dimensiones amplias diseñado para brindar mayor espacio y comodidad con acabados esenciales.</p>
@@ -976,17 +1182,17 @@
                                 </div>
                             </div>
 
-                            <!-- MODELO GRANDE - GAMA ALTA MODELO 3 -->
+                            <!-- 7.8.4. MODELO DE TALLA GRANDE - GAMA ALTA -->
                             <div class="item-tallasgrandes" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
                                         <div class="carrusel-tarjeta">
-                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/TG/TG01-1.png" 
-                                            alt="Tallas Grandes Gama Alta" class="carrusel-img" 
-                                            data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/TG/TG01-1.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/TG/TG01-2.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/TG/TG01-3.png, 
-                                            MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/TG/TG01-4.png">
+                                            <img src="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/TG/TG01-1.png"
+                                                alt="Tallas Grandes Gama Alta" class="carrusel-img"
+                                                data-galeria="MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/TG/TG01-1.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/TG/TG01-2.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/TG/TG01-3.png, 
+                                                    MULTIMEDIA/IMAGENES/ATAUDES/GAMA_ALTA/TG/TG01-4.png">
                                         </div>
                                         <h3>Talla Grande - Gama Alta</h3>
                                         <p>Modelo de dimensiones amplias diseñado para brindar mayor espacio y comodidad con acabados esenciales.</p>
@@ -1000,18 +1206,28 @@
 
                         </div>
                     </div>
-                    <button class="btn-tg-prev" style="position: absolute; top: 50%; transform: translateY(-50%); left: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">&#10094;</button>
-                    <button class="btn-tg-next" style="position: absolute; top: 50%; transform: translateY(-50%); right: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">&#10095;</button>
+
+                    <!-- 7.8.5. BOTONES PARA AVANZAR O RETROCEDER ENTRE LOS MODELOS. -->
+                    <button class="btn-tg-prev" style="position: absolute; top: 50%; transform: translateY(-50%); left: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">❮</button>
+                    <button class="btn-tg-next" style="position: absolute; top: 50%; transform: translateY(-50%); right: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">❯</button>
                 </div>
 
             </div>
         </div>
-            
-        <!-- URNAS -->
+                    
+                
+        <!-- 8. CATÁLOGO DE URNAS -->
+        <!-- 8.1. Agrupa toda la sección de urnas. El atributo display: none indica que permanece oculta inicialmente. -->
         <div id="seccion-urnas" class="grupo-macro" style="display: none;">
             <div style="padding: 1rem 0;">
+
+                <!-- 8.2. TÍTULO Y FILTROS DE CATEGORÍA -->
+
+                <!-- 8.2.1. Muestra el título principal de la sección. -->
                 <h2 class="titulo-seccion" style="color: #ffffff; text-shadow: 1px 2px 6px rgba(0,0,0,0.8);">Catálogo de Urnas</h2>
 
+                <!-- 8.2.2. Contiene los botones para filtrar las urnas por categoría. -->
+                <!-- 8.2.3. Los valores de data-filtro identifican las categorías disponibles. -->
                 <div class="filtros-catalogo">
                     <button class="btn-filtro-urna btn-filtro activo" data-filtro="todos">Todas</button>
                     <button class="btn-filtro-urna btn-filtro" data-filtro="alta">Gama Alta</button>
@@ -1019,188 +1235,222 @@
                     <button class="btn-filtro-urna btn-filtro" data-filtro="basica">Gama Básica</button>
                     <button class="btn-filtro-urna btn-filtro" data-filtro="infantil">Infantiles</button>
                 </div>
-                
+
+                <!-- 8.3. CONTENEDOR GENERAL DE LOS CARRUSELES -->
+                <!-- 8.3.1. Agrupa los tres carruseles que contienen los modelos de urnas. -->
                 <div class="bloque-tres-carruseles-urnas">
 
-                    <!-- CARRUSEL URNAS 1 (U01 a U16) -->
+                    <!-- 8.4. PRIMER CARRUSEL: URNAS U01 A U16 -->
+
+                    <!-- 8.4.1. Contenedor de la primera fila de productos. -->
                     <div class="contenedor-carrusel-fila">
+
+                        <!-- 8.4.2. Espacio donde se muestran los indicadores de posición del carrusel. -->
                         <div class="carrusel-indicadores" id="indicadores-urnas-1"></div>
+
+                        <!-- 8.4.3. Agrupa los controles y el área de visualización del carrusel. -->
                         <div class="wrapper-carrusel-3">
+
+                            <!-- 8.4.4. Botón para desplazarse hacia los productos anteriores. -->
                             <button class="btn-urnas-fila-prev btn-u1-prev">❮</button>
+
+                            <!-- 8.4.5. Área visible que delimita el contenido del carrusel. -->
                             <div class="viewport-carrusel-3">
+
+                                <!-- 8.4.6. Contiene las tarjetas de los modelos U01 a U16. -->
                                 <div class="track-carrusel-3" id="track-urnas-1">
-                                    
+
+                                    <!-- 8.4.7. TARJETAS DE PRODUCTOS -->
+                                    <!-- 8.4.7.1. Cada tarjeta contiene la imagen, el nombre del modelo, la indicación de asesoría y el precio. -->
+                                    <!-- 8.4.7.2. Para sustituir una imagen, actualiza tanto src como data-galeria, conservando la ruta correcta. -->
+
+                                    <!-- 8.4.7.3. MODELO U01 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U01.png" alt="U01" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U01.png">
                                             </div>
-                                            <h3>Urna U01 (Infantil)</h3>
+                                            <h3>U01 infantil | Anaquel 459 IN MDE 22 RADAKEM</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$336.40</a>
                                         </div>
                                     </div>
 
+                                    <!-- 8.4.7.4. MODELO U02 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U02.png" alt="U02" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U02.png">
                                             </div>
-                                            <h3>Urna U02</h3>
+                                            <h3>U02 439 MDE 1 RADAKEM</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$406.00</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.4.7.5. MODELO U03 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U03.png" alt="U03" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U03.png">
                                             </div>
-                                            <h3>Urna U03</h3>
+                                            <h3>U03 465 MDE AT 04 SOWILO</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$417.60</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.4.7.6. MODELO U04 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U04.png" alt="U04" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U04.png">
                                             </div>
-                                            <h3>Urna U04 (Infantil)</h3>
+                                            <h3>U04 infantil | 483 IN MAD PINO SOWILO</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$417.60</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.4.7.7. MODELO U05 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U05.png" alt="U05" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U05.png">
                                             </div>
-                                            <h3>Urna U05</h3>
+                                            <h3>U05 440 MAD 2 RADAKEM</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$452.40</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.4.7.8. MODELO U06 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U06.png" alt="U06" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U06.png">
                                             </div>
-                                            <h3>Urna U06 (Infantil)</h3>
+                                            <h3>U06 infantil | 416 IN MDE 1 ELIAS</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$464.00</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.4.7.9. MODELO U07 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U07.png" alt="U07" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U07.png">
                                             </div>
-                                            <h3>Urna U07</h3>
+                                            <h3>U07 422 MDE 5 ELIAS</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$568.40</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.4.7.10. MODELO U08 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U08.png" alt="U08" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U08.png">
                                             </div>
-                                            <h3>Urna U08</h3>
+                                            <h3>U08 422 MDE 5 ELIAS</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$568.40</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.4.7.11. MODELO U09 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U09.png" alt="U09" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U09.png">
                                             </div>
-                                            <h3>Urna U09 (Infantil)</h3>
+                                            <h3>U09 infantil | 418 IN MAD 2 ELIAS</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$626.40</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.4.7.12. MODELO U10 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U10.png" alt="U10" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U10.png">
                                             </div>
-                                            <h3>Urna U10</h3>
+                                            <h3>U10 430 MAD 111 MEJIA</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$700.00</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.4.7.13. MODELO U11 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U11.png" alt="U11" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U11.png">
                                             </div>
-                                            <h3>Urna U11</h3>
+                                            <h3>U11 430 MAD 111 MEJIA</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$700.00</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.4.7.14. MODELO U12 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U12.png" alt="U12" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U12.png">
                                             </div>
-                                            <h3>Urna U12</h3>
+                                            <h3>U12 430 MAD 111 MEJIA</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$700.00</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.4.7.15. MODELO U13 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U13.png" alt="U13" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U13.png">
                                             </div>
-                                            <h3>Urna U13</h3>
+                                            <h3>U13 466 MDE AT 50 SOWILO</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$780.80</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.4.7.16. MODELO U14 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U14.png" alt="U14" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U14.png">
                                             </div>
-                                            <h3>Urna U14 (Infantil)</h3>
+                                            <h3>U14 infantil | 484 IN MDE AT 28 SOWILO</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$795.76</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.4.7.17. MODELO U15 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U15.png" alt="U15" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U15.png">
                                             </div>
-                                            <h3>Urna U15</h3>
+                                            <h3>U15 467 MDE AT 41 SOWILO</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$904.80</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.4.7.18. MODELO U16 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U16.png" alt="U16" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U16.png">
                                             </div>
-                                            <h3>Urna U16</h3>
+                                            <h3>U16 469 MAR AT 87 SOWILO</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$997.60</a>
                                         </div>
@@ -1208,386 +1458,466 @@
 
                                 </div>
                             </div>
+
+                            <!-- 8.4.8. Botón para desplazarse hacia los siguientes productos. -->
                             <button class="btn-urnas-fila-next btn-u1-next">❯</button>
                         </div>
                     </div>
 
-                    <!-- CARRUSEL URNAS 2 (U17 a U35) -->
+                    <!-- 8.5. SEGUNDO CARRUSEL: URNAS U17 A U35 -->
+
+                    <!-- 8.5.1. Contenedor de la segunda fila de productos. -->
                     <div class="contenedor-carrusel-fila">
+
+                        <!-- 8.5.2. Espacio donde se muestran los indicadores de posición del carrusel. -->
                         <div class="carrusel-indicadores" id="indicadores-urnas-2"></div>
+
+                        <!-- 8.5.3. Agrupa los controles y el área de visualización del carrusel. -->
                         <div class="wrapper-carrusel-3">
+
+                            <!-- 8.5.4. Botón para desplazarse hacia los productos anteriores. -->
                             <button class="btn-urnas-fila-prev btn-u2-prev">❮</button>
+
+                            <!-- 8.5.5. Área visible que delimita el contenido del carrusel. -->
                             <div class="viewport-carrusel-3">
+
+                                <!-- 8.5.6. Contiene las tarjetas de los modelos U17 a U35. -->
                                 <div class="track-carrusel-3" id="track-urnas-2">
-                                    
+
+                                    <!-- 8.5.7. TARJETAS DE PRODUCTOS -->
+                                    <!-- 8.5.7.1. Para agregar o actualizar un modelo, conserva la estructura de la tarjeta y revisa su imagen, nombre y precio. -->
+
+                                    <!-- 8.5.7.2. MODELO U17 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U17.png" alt="U17" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U17.png">
                                             </div>
-                                            <h3>Urna U17</h3>
+                                            <h3>U17 415 MDE 2 HERRERA</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,000.01</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.5.7.3. MODELO U18 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U18.png" alt="U18" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U18.png">
                                             </div>
-                                            <h3>Urna U18 (Infantil)</h3>
+                                            <h3>U18 infantil | 485 IN MDE AT 83 SOWILO</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,095.04</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.5.7.4. MODELO U19 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U19.png" alt="U19" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U19.png">
                                             </div>
-                                            <h3>Urna U19</h3>
+                                            <h3>U19 487 MAD 1 A 7 BORZA</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,113.60</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.5.7.5. MODELO U20 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U20.png" alt="U20" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U20.png">
                                             </div>
-                                            <h3>Urna U20</h3>
+                                            <h3>U20 487 MAD 1 A 7 BORZA</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,113.60</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.5.7.6. MODELO U21 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U21.png" alt="U21" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U21.png">
                                             </div>
-                                            <h3>Urna U21 (Infantil)</h3>
+                                            <h3>U21 infantil | 489 IN MAD 9 A 11 BORZA</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,148.00</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.5.7.7. MODELO U22 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U22.png" alt="U22" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U22.png">
                                             </div>
-                                            <h3>Urna U22 (Infantil)</h3>
+                                            <h3>U22 infantil | 461 IN MAR 24 RADAKEM</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,206.40</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.5.7.8. MODELO U23 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U23.png" alt="U23" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U23.png">
                                             </div>
-                                            <h3>Urna U23 (Infantil)</h3>
+                                            <h3>U23 infantil | 463 IN MAD 26 RADAKEM</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,276.00</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.5.7.9. MODELO U24 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U24.png" alt="U24" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U24.png">
                                             </div>
-                                            <h3>Urna U24</h3>
+                                            <h3>U24 424 MAD 7 ELIAS</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,276.00</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.5.7.10. MODELO U25 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U25.png" alt="U25" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U25.png">
                                             </div>
-                                            <h3>Urna U25</h3>
+                                            <h3>U25 424 MAD 7 ELIAS</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,276.00</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.5.7.11. MODELO U26 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U26.png" alt="U26" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U26.png">
                                             </div>
-                                            <h3>Urna U26</h3>
+                                            <h3>U26 451 MAR 14 RADAKEM</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,392.00</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.5.7.12. MODELO U27 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U27.png" alt="U27" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U27.png">
                                             </div>
-                                            <h3>Urna U27</h3>
+                                            <h3>U27 473 MAD AT 01 SOWILO</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,508.00</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.5.7.13. MODELO U28 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U28.png" alt="U28" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U28.png">
                                             </div>
-                                            <h3>Urna U28</h3>
+                                            <h3>U28 472 MDE AT 31 SOWILO</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,600.80</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.5.7.14. MODELO U29 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U29.png" alt="U29" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U29.png">
                                             </div>
-                                            <h3>Urna U29</h3>
+                                            <h3>U29 475 MAR AT 76 SOWILO</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,740.00</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.5.7.15. MODELO U30 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U30.png" alt="U30" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U30.png">
                                             </div>
-                                            <h3>Urna U30</h3>
+                                            <h3>U30 425 MMAR 8 ELIAS</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,740.00</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.5.7.16. MODELO U31 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U31.png" alt="U31" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U31.png">
                                             </div>
-                                            <h3>Urna U31</h3>
+                                            <h3>U31 425 MMAR 8 ELIAS</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,740.00</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.5.7.17. MODELO U32 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U32.png" alt="U32" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U32.png">
                                             </div>
-                                            <h3>Urna U32</h3>
+                                            <h3>U32 414 MAR 2 HERRERA</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,740.00</a>
                                         </div>
                                     </div>
 
+                                    <!-- 8.5.7.18. MODELO U33 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U33.png" alt="U33" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U33.png">
                                             </div>
-                                            <h3>Urna U33</h3>
+                                            <h3>U33 425 MMAR 8 ELIAS</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,740.00</a>
                                         </div>
                                     </div>
 
+                                    <!-- 8.5.7.19. MODELO U34 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U34.png" alt="U34" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U34.png">
                                             </div>
-                                            <h3>Urna U34</h3>
+                                            <h3>U34 425 MMAR 8 ELIAS</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,740.00</a>
                                         </div>
                                     </div>
 
+                                    <!-- 8.5.7.20. MODELO U35 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U35.png" alt="U35" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U35.png">
                                             </div>
-                                            <h3>Urna U35</h3>
+                                            <h3>U35 471 MDE AT 10 SOWILO</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,763.20</a>
                                         </div>
                                     </div>
-                                
+
                                 </div>
                             </div>
+
+                            <!-- 8.5.8. Botón para desplazarse hacia los siguientes productos. -->
                             <button class="btn-urnas-fila-next btn-u2-next">❯</button>
                         </div>
                     </div>
 
-                    <!-- CARRUSEL URNAS 3 (U36 a U48) -->
+                    <!-- 8.6. TERCER CARRUSEL: URNAS U36 A U49 -->
+
+                    <!-- 8.6.1. Contenedor de la tercera fila de productos. -->
                     <div class="contenedor-carrusel-fila">
+
+                        <!-- 8.6.2. Espacio donde se muestran los indicadores de posición del carrusel. -->
                         <div class="carrusel-indicadores" id="indicadores-urnas-3"></div>
+
+                        <!-- 8.6.3. Agrupa los controles y el área de visualización del carrusel. -->
                         <div class="wrapper-carrusel-3">
+
+                            <!-- 8.6.4. Botón para desplazarse hacia los productos anteriores. -->
                             <button class="btn-urnas-fila-prev btn-u3-prev">❮</button>
+
+                            <!-- 8.6.5. Área visible que delimita el contenido del carrusel. -->
                             <div class="viewport-carrusel-3">
+
+                                <!-- 8.6.6. Contiene las tarjetas de los modelos U36 a U49. -->
                                 <div class="track-carrusel-3" id="track-urnas-3">
-                                    
+
+                                    <!-- 8.6.7. TARJETAS DE PRODUCTOS -->
+                                    <!-- 8.6.7.1. Cada tarjeta permite identificar el modelo mediante su imagen, nombre y precio. -->
+
+                                    <!-- 8.6.7.2. MODELO U36 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U36.png" alt="U36" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U36.png">
                                             </div>
-                                            <h3>Urna U36</h3>
+                                            <h3>U36 474 MDE AT 25 SOWILO</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,844.40</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.6.7.3. MODELO U37 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U37.png" alt="U37" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U37.png">
                                             </div>
-                                            <h3>Urna U37</h3>
+                                            <h3>U37 474 MDE AT 25 SOWILO</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,844.40</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.6.7.4. MODELO U38 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U38.png" alt="U38" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U38.png">
                                             </div>
-                                            <h3>Urna U38</h3>
+                                            <h3>U38 476 MAR AT 88 SOWILO</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,937.20</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.6.7.5. MODELO U39 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U39.png" alt="U39" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U39.png">
                                             </div>
-                                            <h3>Urna U39</h3>
+                                            <h3>U39 447 MAD 9 RADAKEM</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,972.00</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.6.7.6. MODELO U40 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U40.png" alt="U40" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U40.png">
                                             </div>
-                                            <h3>Urna U40</h3>
+                                            <h3>U40 479 MAR AT 39 SOWILO</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$2,273.60</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.6.7.7. MODELO U41 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U41.png" alt="U41" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U41.png">
                                             </div>
-                                            <h3>Urna U41</h3>
+                                            <h3>U41 482 ONX AT 31 SOWILO</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$2,552.00</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.6.7.8. MODELO U42 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U42.png" alt="U42" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U42.png">
                                             </div>
-                                            <h3>Urna U42</h3>
+                                            <h3>U42 477 MAR AT 44 SOWILO</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$2,853.60</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.6.7.9. MODELO U43 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U43.png" alt="U43" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U43.png">
                                             </div>
-                                            <h3>Urna U43</h3>
+                                            <h3>U43 476 MAR AT 44 SOWILO</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$2,853.60</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.6.7.10. MODELO U44 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U44.png" alt="U44" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U44.png">
                                             </div>
-                                            <h3>Urna U44 (Sal agua salda)</h3>
+                                            <h3>U44 Sal agua salda | 481 MAR PE 07 SOWILO</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$2,895.36</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.6.7.11. MODELO U45 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U45.png" alt="U45" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U45.png">
                                             </div>
-                                            <h3>Urna U45 (Arena agua dulce)</h3>
+                                            <h3>U45 Arena agua dulce | 481 MAR PE 07 SOWILO</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$2,895.36</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.6.7.12. MODELO U46 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U46.png" alt="U46" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U46.png">
                                             </div>
-                                            <h3>Urna U46 (Tierra para enterrar)</h3>
+                                            <h3>U46 Tierra para enterrar | 481 MAR PE 07 SOWILO</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$2,895.36</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.6.7.13. MODELO U47 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U47.png" alt="U47" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U47.png">
                                             </div>
-                                            <h3>Urna U47</h3>
+                                            <h3>U47 426 MMAR 9 ELIAS</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$3,364.00</a>
                                         </div>
                                     </div>
-                                    
+
+                                    <!-- 8.6.7.14. MODELO U48 -->
                                     <div class="tarjeta-urna-item">
                                         <div class="tarjeta">
                                             <div class="carrusel-tarjeta">
                                                 <img src="MULTIMEDIA/IMAGENES/URNAS/U48.png" alt="U48" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U48.png">
                                             </div>
-                                            <h3>Urna U48</h3>
+                                            <h3>U48 427 MMAR 9 ELIAS</h3>
                                             <p class="info-asesoria">Consultar</p>
                                             <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$3,364.00</a>
                                         </div>
                                     </div>
-                                
+
+                                    <!-- 8.6.7.15. MODELO U49 -->
+                                    <div class="tarjeta-urna-item">
+                                        <div class="tarjeta">
+                                            <div class="carrusel-tarjeta">
+                                                <img src="MULTIMEDIA/IMAGENES/URNAS/U49.png" alt="U49" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U49.png">
+                                            </div>
+                                            <h3>U49 480 MAR AT 47 SOWILO</h3>
+                                            <p class="info-asesoria">Consultar</p>
+                                            <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$3,874.40</a>
+                                        </div>
+                                    </div>
+
                                 </div>
                             </div>
+
+                            <!-- 8.6.8. Botón para desplazarse hacia los siguientes productos. -->
                             <button class="btn-urnas-fila-next btn-u3-next">❯</button>
                         </div>
                     </div>
@@ -1596,8 +1926,13 @@
             </div>
         </div>
 
-        <!-- Vínculo a Encuesta de satisfacción -->
+
+
+        <!-- 9. ACCESO FLOTANTE A LA ENCUESTA DE SATISFACCIÓN -->
+        <!-- Agrupa el enlace y el texto que identifican la encuesta. -->
         <div class="encuesta-flotante-wrapper">
+
+            <!-- 9.1.2. Abre el formulario de satisfacción en una pestaña nueva. Si se sustituye la encuesta, actualizar la dirección del atributo href. -->
             <a 
                 href="https://docs.google.com/forms/d/e/1FAIpQLSceEugnqKfxIL6vQZbELn_NdUTNOfK80LB9W4ZEGi9sZ30B_g/viewform?usp=publish-editor" 
                 target="_blank" 
@@ -1605,73 +1940,139 @@
                 class="circulo-encuesta" 
                 title="Responder Encuesta de satisfacción"
                 aria-label="Encuesta de satisfacción">?</a>
+
+            <!-- 9.1.3. Muestra el texto que acompaña al botón de la encuesta. -->
             <span class="subtexto-encuesta">Encuesta de <br> satisfacción</span>
         </div>
-        
-        <!-- MODAL LIGHTBOX -->
+
+
+        <!-- 10. VENTANA MODAL PARA AMPLIAR IMÁGENES (LIGHTBOX) -->
+        <!-- Agrupa los elementos que permiten visualizar las imágenes del catálogo en un tamaño ampliado. El valor display: none indica que permanece oculto inicialmente. -->
         <div id="modalLightbox" class="modal-lightbox-estilo" style="display: none;">
+
+            <!-- 10.1.2. Elemento que funciona como botón para cerrar la ventana de imágenes. -->
             <span class="cerrar-modal">×</span>
             
+            <!-- 10.1.3. Botón para mostrar la imagen anterior de la galería. -->
             <button id="modalPrev">❮</button>
+
+            <!-- 10.1.4. Botón para mostrar la imagen siguiente de la galería. -->
             <button id="modalNext">❯</button>
             
+            <!-- 10.2. ÁREA DE VISUALIZACIÓN DE LA IMAGEN -->
+            <!-- 10.2.1. Contenedor que permite organizar la imagen ampliada. -->
             <div id="modalZoomContainer">
+
+                <!-- 10.2.2. Muestra la imagen seleccionada. El atributo src inicia vacío porque la imagen se asigna posteriormente. -->
                 <img id="imgAmpliada" src="" alt="Imagen ampliada" draggable="false">
             </div>
+
+            <!-- 10.3. INDICADORES DE LA GALERÍA -->
+            <!-- 10.3.1. Espacio donde se muestran los indicadores de posición de las imágenes. -->
             <div id="modalIndicadores"></div>
         </div>
 
-        <!-- PIE DE PÁGINA -->
+
+        <!-- 11. PIE DE PÁGINA: INFORMACIÓN DE CONTACTO Y AVISO -->
+        <!-- Agrupa los teléfonos, el correo electrónico y el aviso informativo del proyecto. Los estilos en línea definen su apariencia y posición. -->
         <footer class="footer-disclaimer" style="background-color: rgba(188, 149, 91, 0.95); padding: 30px 20px 20px 20px; border-top: 1px solid rgba(255, 255, 255, 0.2); position: relative; z-index: 10;">
+
+            <!-- 11.2. INFORMACIÓN DE CONTACTO -->
+            <!-- 11.2.1. Contenedor que centra y limita el ancho de la información de contacto. -->
             <div style="text-align: center; width: 100%; max-width: 900px; margin: 0 auto 20px auto;">
+
+                <!-- 11.2.2. Título que identifica la sección de números telefónicos. -->
                 <p style="font-weight: bold; color: #ffffff; margin-bottom: 8px; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px;">TELÉFONOS</p>
                 
+                <!-- 11.2.3. Organiza los números telefónicos en una fila que puede adaptarse al espacio disponible. -->
                 <div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 25px; font-size: 0.95rem; color: #ffffff; font-weight: 500;">
+
                     <span>|</span>
+
+                    <!-- 11.2.4. Número telefónico que puede copiarse al hacer clic. Si cambia, actualizar tanto data-valor como el texto visible. -->
                     <div class="elemento-copiable" data-valor="55 57 91 48 44" title="Haz clic para copiar" style="cursor: pointer;"><span class="texto-a-copiar">55 57 91 48 44</span></div>
+
                     <span>|</span>
+
+                    <!-- 11.2.5. Segundo número telefónico que puede copiarse al hacer clic. -->
                     <div class="elemento-copiable" data-valor="55 57 88 52 62" title="Haz clic para copiar" style="cursor: pointer;"><span class="texto-a-copiar">55 57 88 52 62</span></div>
+
                     <span>|</span>
+
+                    <!-- 11.2.6. Tercer número telefónico que puede copiarse al hacer clic. -->
                     <div class="elemento-copiable" data-valor="55 57 91 37 78" title="Haz clic para copiar" style="cursor: pointer;"><span class="texto-a-copiar">55 57 91 37 78</span></div>
+
                     <span>|</span>
+
+                    <!-- 11.2.7. Cuarto número telefónico que puede copiarse al hacer clic. -->
                     <div class="elemento-copiable" data-valor="55 56 99 52 95" title="Haz clic para copiar" style="cursor: pointer;"><span class="texto-a-copiar">55 56 99 52 95</span></div>
+
                     <span>|</span>
                 </div>
                 
+                <!-- 11.2.8. Título que identifica la sección del correo electrónico. -->
                 <p style="font-weight: bold; color: #ffffff; margin-bottom: 5px; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px;">CORREO</p>
+
+                <!-- 11.2.9. Correo electrónico que puede copiarse al hacer clic. Si cambia, actualizar data-valor y el texto visible. -->
                 <div class="elemento-copiable" data-valor="vel.imss20@gmail.com" title="Haz clic para copiar correo" style="display: inline-block; cursor: pointer;">
                     <p class="texto-a-copiar" style="color: #ffffff; font-size: 0.95rem; text-align: center; margin: 0; font-weight: 500;">vel.imss20@gmail.com</p>
                 </div>
             </div>
             
+            <!-- 11.3. AVISO INFORMATIVO -->
+            <!-- 11.3.1. Indica que el sitio es un proyecto académico y que no representa un portal oficial del IMSS. -->
             <p style="font-size: 0.82rem; color: #ffffff; max-width: 850px; margin: 0 auto; line-height: 1.4; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 15px;">Proyecto académico y propuesta de desarrollo para prácticas profesionales. No constituye un sitio oficial del Instituto Mexicano del Seguro Social.</p>
         </footer>
 
-        <!-- MODAL DE WHATSAPP DE PROMOTORES -->
+
+        <!-- 12. VENTANA MODAL DE CONTACTO CON PROMOTORES POR WHATSAPP -->
+        <!-- Agrupa la ventana emergente con las opciones de contacto de los promotores. El valor display: none indica que permanece oculta inicialmente. -->
         <div id="modalPromotores" style="display: none; position: fixed; z-index: 100000; top: 0; left: 0; width: 100%; height: 100vh; background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 20px;">
+
+            <!-- 12.2. CONTENIDO INTERIOR DEL MODAL -->
+            <!-- 12.2.1. Contenedor que presenta el título, las instrucciones y los enlaces de contacto. -->
             <div style="background: rgba(255, 255, 255, 0.98); width: 100%; max-width: 450px; border-radius: 16px; padding: 30px 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); position: relative; text-align: center;">
+
+                <!-- 12.2.2. Botón para cerrar la ventana de contacto. -->
                 <span id="cerrarModalPromotores" style="position: absolute; top: 15px; right: 20px; font-size: 2rem; color: #444; cursor: pointer; font-weight: bold; line-height: 1;">×</span>
                 
+                <!-- 12.2.3. Título de la ventana de contacto con promotores. -->
                 <h3 style="color: #006556; margin-bottom: 10px; font-size: 1.4rem;">Consulta con Promotores</h3>
+
+                <!-- 12.2.4. Instrucción para que el visitante seleccione a un promotor. -->
                 <p style="color: #555; font-size: 0.95rem; margin-bottom: 20px;">Selecciona a un promotor para iniciar la atención vía WhatsApp:</p>
                 
+                <!-- 12.3. LISTA DE PROMOTORES -->
+                <!-- 12.3.1. Organiza los enlaces de contacto en una columna. -->
                 <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+
+                    <!-- 12.3.2. Abre una conversación de WhatsApp con el promotor correspondiente. Si cambia el contacto, actualizar el número de la dirección wa.me y el nombre visible. -->
                     <a href="https://wa.me/525611881243" target="_blank" rel="noopener noreferrer" style="background-color: #006556; color: white; padding: 12px 18px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.3s;">
                         Ulises Vargas — HGZ 68
                     </a>
+
+                    <!-- 12.3.3. Abre una conversación de WhatsApp con la segunda promotora. -->
                     <a href="https://wa.me/525560740429" target="_blank" rel="noopener noreferrer" style="background-color: #006556; color: white; padding: 12px 18px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.3s;">
                         Gabriela Hernández — HGZ 98
                     </a>
+
+                    <!-- 12.3.4. Abre una conversación de WhatsApp con la tercera promotora. -->
                     <a href="https://wa.me/525521301206" target="_blank" rel="noopener noreferrer" style="background-color: #006556; color: white; padding: 12px 18px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.3s;">
                         Nayeli Chagoya — HGZ 76 / HGZ 197
                     </a>
+
+                    <!-- 12.3.5. Abre una conversación de WhatsApp con la cuarta promotora. -->
                     <a href="https://wa.me/525645507653" target="_blank" rel="noopener noreferrer" style="background-color: #006556; color: white; padding: 12px 18px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.3s;">
                         Benita Andrea — HGR 196 / HGR 200
                     </a>
                 </div>
 
-                <!-- Botón de ubicación configurado para abrir en nueva pestaña -->
+                <!-- 12.4. ENLACE A LA UBICACIÓN DE LOS PROMOTORES -->
+
+                <!-- 12.4.1. Separa visualmente el enlace de ubicación de la lista de contactos. -->
                 <div style="border-top: 1px solid #ddd; padding-top: 15px;">
+
+                    <!-- 12.4.2. Abre la página de contactos para consultar la ubicación de los promotores. -->
                     <a href="contactos.html" target="_blank" rel="noopener noreferrer" style="background-color: rgba(188, 149, 91, 0.95); color: white; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 0.9rem; display: inline-block; transition: background 0.3s;">
                         📍 Consultar ubicación de promotor
                     </a>
@@ -1679,6 +2080,8 @@
             </div>
         </div>
 
+        <!-- 13. CONEXIÓN CON EL ARCHIVO JAVASCRIPT -->
+        <!-- Carga el archivo main.js, que contiene las instrucciones para las funciones interactivas de la página. Si se cambia el nombre o la ubicación del archivo, actualizar la ruta del atributo src. -->
         <script src="main.js"></script>     
     </body>
 </html>
