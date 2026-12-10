@@ -122,7 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     });
 
                     // 5.1.4. Ejecuta una función adicional cuando el filtro necesita actualizar otros elementos.
-                    if (typeof alAplicar === 'function') alAplicar();
+                    if (typeof alAplicar === 'function') alAplicar(categoriaFiltro);
                 });
             });
         }
@@ -286,6 +286,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 7.1. Guarda las instancias de los carruseles para poder actualizarlas después de aplicar un filtro.
     const carruselesUrnas = [];
+    let carruselUrnasInfantil = null;
 
     // 7.2. Configura cada fila de urnas con navegación por grupos y puntos indicadores.
     function inicializarCarruselFilaUrnas(trackId, btnPrevSel, btnNextSel, contenedorIndicadoresId) {
@@ -295,7 +296,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const indicadoresContainer = document.getElementById(contenedorIndicadoresId);
 
         // 7.2.1. Evita configurar la fila si no se encuentra el contenedor correspondiente.
-        if (!track) return;
+        if (!track) return null;
 
         // 7.2.2. Obtiene todas las tarjetas y prepara una función para considerar solo las visibles.
         const todosLosItems = track.querySelectorAll('.tarjeta-urna-item');
@@ -311,16 +312,35 @@ document.addEventListener("DOMContentLoaded", () => {
             return Math.max(1, Math.ceil(obtenerItems().length / visibles));
         }
 
-        // 7.2.5. Genera los puntos indicadores según el número de grupos disponibles.
+        // 7.2.5. Sincroniza el estado visual (.activo y estilos) de los puntos indicadores con indiceGrupo.
+        function sincronizarEstadoPuntos() {
+            if (!indicadoresContainer) return;
+            const puntos = indicadoresContainer.querySelectorAll('.punto');
+            puntos.forEach((punto, idx) => {
+                if (idx === indiceGrupo) {
+                    punto.classList.add('activo');
+                    punto.style.transform = 'scale(1.2)';
+                    punto.style.backgroundColor = '#ffffff';
+                } else {
+                    punto.classList.remove('activo');
+                    punto.style.transform = 'scale(1)';
+                    punto.style.backgroundColor = 'rgba(255, 255, 255, 0.4)';
+                }
+            });
+        }
+
+        // 7.2.6. Genera los puntos indicadores según el número de grupos disponibles.
         function actualizarPuntos() {
             if (!indicadoresContainer) return;
             const totalGrupos = calcularTotalGrupos();
+            if (indiceGrupo >= totalGrupos) indiceGrupo = totalGrupos - 1;
+            if (indiceGrupo < 0) indiceGrupo = 0;
+
             indicadoresContainer.innerHTML = '';
 
             for (let i = 0; i < totalGrupos; i++) {
                 const punto = document.createElement('div');
                 punto.classList.add('punto');
-                if (i === indiceGrupo) punto.classList.add('activo');
 
                 punto.addEventListener('click', (e) => {
                     e.stopPropagation();
@@ -329,12 +349,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
                 indicadoresContainer.appendChild(punto);
             }
+
+            sincronizarEstadoPuntos();
         }
 
-        // 7.2.6. Calcula y aplica el desplazamiento horizontal de la fila.
+        // 7.2.7. Calcula y aplica el desplazamiento horizontal de la fila y sincroniza los indicadores.
         function actualizarPosicion() {
             const items = obtenerItems();
-            if (items.length === 0) return;
+            if (items.length === 0) {
+                sincronizarEstadoPuntos();
+                return;
+            }
             const visibles = obtenerVisibles();
             const totalGrupos = calcularTotalGrupos();
 
@@ -344,9 +369,10 @@ document.addEventListener("DOMContentLoaded", () => {
             const anchoItem = items[0].getBoundingClientRect().width + 15;
             const desplazamiento = indiceGrupo * visibles * anchoItem;
             track.style.transform = `translateX(-${desplazamiento}px)`;
+            sincronizarEstadoPuntos();
         }
 
-        // 7.2.7. Permite avanzar al siguiente grupo de urnas.
+        // 7.2.8. Permite avanzar al siguiente grupo de urnas.
         if (btnNext) {
             btnNext.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -356,7 +382,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
 
-        // 7.2.8. Permite regresar al grupo anterior de urnas.
+        // 7.2.9. Permite regresar al grupo anterior de urnas.
         if (btnPrev) {
             btnPrev.addEventListener('click', (e) => {
                 e.stopPropagation();
@@ -366,17 +392,26 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
 
+        // 7.2.10. Recalcula grupos y sincroniza indicadores si cambia el tamaño de la ventana.
+        window.addEventListener('resize', () => {
+            actualizarPuntos();
+            actualizarPosicion();
+        });
+
         actualizarPuntos();
         actualizarPosicion();
 
-        // 7.2.9. Permite reiniciar el carrusel cuando cambia el filtro.
-        carruselesUrnas.push({
+        const instancia = {
             refrescar: () => {
                 indiceGrupo = 0;
                 actualizarPuntos();
                 actualizarPosicion();
             }
-        });
+        };
+
+        // 7.2.11. Permite reiniciar el carrusel cuando cambia el filtro.
+        carruselesUrnas.push(instancia);
+        return instancia;
     }
 
     // 7.3. Inicializa la primera fila de urnas.
@@ -387,6 +422,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 7.5. Inicializa la tercera fila de urnas.
     inicializarCarruselFilaUrnas('track-urnas-3', '.btn-u3-prev', '.btn-u3-next', 'indicadores-urnas-3');
+
+    // 7.5.1. Inicializa el carrusel único para urnas infantiles.
+    carruselUrnasInfantil = inicializarCarruselFilaUrnas('track-urnas-infantil', '.btn-ui-prev', '.btn-ui-next', 'indicadores-urnas-infantil');
 
 
     // 7.6. CLASIFICACIÓN Y FILTROS DE URNAS
@@ -408,6 +446,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 7.6.4. Recorre las tarjetas de urnas y asigna su categoría a partir del número indicado en el texto alternativo de la imagen.
     document.querySelectorAll('#seccion-urnas .tarjeta-urna-item').forEach(item => {
+        if (item.hasAttribute('data-categoria')) return;
         const img = item.querySelector('.carrusel-img');
         const coincidencia = img ? (img.getAttribute('alt') || '').match(/U(\d+)/i) : null;
         if (coincidencia) {
@@ -416,10 +455,22 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // 7.6.5. Actualiza la visibilidad de las filas y reinicia la posición de sus carruseles después de filtrar.
-    function actualizarCarruselesUrnas() {
+    function actualizarCarruselesUrnas(categoriaFiltro) {
+        const bloqueTresCarruseles = document.querySelector('#seccion-urnas .bloque-tres-carruseles-urnas:not(#carrusel-urnas-infantil-wrapper)');
+        const wrapperInfantil = document.getElementById('carrusel-urnas-infantil-wrapper');
+
+        if (categoriaFiltro === 'infantil') {
+            if (bloqueTresCarruseles) bloqueTresCarruseles.style.display = 'none';
+            if (wrapperInfantil) wrapperInfantil.style.display = '';
+            if (carruselUrnasInfantil) carruselUrnasInfantil.refrescar();
+            return;
+        }
+
+        if (wrapperInfantil) wrapperInfantil.style.display = 'none';
+        if (bloqueTresCarruseles) bloqueTresCarruseles.style.display = '';
 
         // Primero se muestran u ocultan las filas y después se recalcula cada carrusel.
-        document.querySelectorAll('#seccion-urnas .contenedor-carrusel-fila').forEach(fila => {
+        document.querySelectorAll('#seccion-urnas .bloque-tres-carruseles-urnas:not(#carrusel-urnas-infantil-wrapper) .contenedor-carrusel-fila').forEach(fila => {
             const hayVisibles = Array.from(fila.querySelectorAll('.tarjeta-urna-item'))
                 .some(i => i.style.display !== 'none');
             fila.style.display = hayVisibles ? '' : 'none';

@@ -193,7 +193,7 @@
 
                             <!-- 5.3.3.5. Muestra una nota relacionada con las condiciones del plan. -->
                             <div style="background: #fdf5d7; padding: 14px; border-radius: 8px; border: 2px solid #e2cb82; text-align: center; margin-top: 25px;">
-                                <p style="color: #7d612e; font-weight: bold; font-size: 0.9rem; margin: 0;">NO INCLUYE URNA <br><span style="font-weight: normal; font-size: 0.82rem;">(según notas oficiales del plan)</span></p>
+                                <p style="color: #7d612e; font-weight: bold; font-size: 0.9rem; margin: 0;">NO INCLUYE URNAS EN TEMPORADA DE PROMOCIÓN <br><span style="font-weight: normal; font-size: 0.82rem;">(según notas oficiales del plan)</span></p>
                             </div>
                         </div>
 
@@ -473,8 +473,8 @@
                     <!-- 7.3.3. Botón para mostrar los modelos de gama media. -->
                     <button class="btn-filtro-ataud btn-filtro" data-filtro="media">Gama Media</button>
 
-                    <!-- 7.3.4. Botón para mostrar los modelos de gama básica. -->
-                    <button class="btn-filtro-ataud btn-filtro" data-filtro="baja">Gama Básica</button>
+                    <!-- 7.3.4. Botón para mostrar los modelos de gama económica. -->
+                    <button class="btn-filtro-ataud btn-filtro" data-filtro="baja">Gama Económica</button>
 
                     <!-- 7.3.5. Botón para mostrar los modelos infantiles. -->
                     <button class="btn-filtro-ataud btn-filtro" data-filtro="pequenas">Infantiles</button>
@@ -881,8 +881,8 @@
                     <button class="btn-gm-next" style="position: absolute; top: 50%; transform: translateY(-50%); right: 0px; background: rgba(0, 0, 0, 0.6); color: white; border: none; font-size: 1.5rem; padding: 12px 16px; cursor: pointer; z-index: 10; border-radius: 5px;">❯</button>
                 </div>
 
-                <!-- 7.6. CATEGORÍA: GAMA BÁSICA -->
-                <!-- 7.6.1. Contenedor del carrusel de ataúdes de gama básica. -->
+                <!-- 7.6. CATEGORÍA: GAMA ECONÓMICA -->
+                <!-- 7.6.1. Contenedor del carrusel de ataúdes de gama económica. -->
                 <div id="carrusel-gamabaja-wrapper" class="tarjeta-catalogo seccion-ataud-item" data-categoria="baja" style="position: relative; max-width: 520px; margin: 0 auto 20px auto; padding: 0 50px;">
                     <div class="carrusel-indicadores" id="indicadores-gamabaja"></div>
                     <div style="overflow: hidden; width: 100%;">
@@ -954,7 +954,7 @@
                                 </div>
                             </div>
 
-                            <!-- 7.6.5. MODELO DE TALLA GRANDE - GAMA BÁSICA -->
+                            <!-- 7.6.5. MODELO DE TALLA GRANDE - GAMA ECONÓMICA -->
                             <div class="item-gamabaja" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
@@ -966,7 +966,7 @@
                                                     MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/TG/TG02-3.png, 
                                                     MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/TG/TG02-4.png">
                                         </div>
-                                        <h3>Ataúd Grande - Gama Baja</h3>
+                                        <h3>Ataúd Grande - Gama Económica</h3>
                                         <p>Modelo de dimensiones amplias diseñado para brindar mayor espacio y comodidad con acabados esenciales.</p>
                                     </div>
                                     <div>
@@ -1138,7 +1138,7 @@
                     <div style="overflow: hidden; width: 100%;">
                         <div class="items-tallasgrandes-track" style="display: flex; transition: transform 0.35s ease-in-out; width: 100%; align-items: stretch;">
 
-                            <!-- 7.8.2. MODELO DE TALLA GRANDE - GAMA BÁSICA -->
+                            <!-- 7.8.2. MODELO DE TALLA GRANDE - GAMA ECONÓMICA -->
                             <div class="item-tallasgrandes" style="min-width: 100%; box-sizing: border-box; padding: 1rem 0; display: flex; flex-direction: column;">
                                 <div class="tarjeta" style="width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
                                     <div>
@@ -1150,7 +1150,7 @@
                                                     MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/TG/TG02-3.png, 
                                                     MULTIMEDIA/IMAGENES/ATAUDES/GAMA_BAJA/TG/TG02-4.png">
                                         </div>
-                                        <h3>Ataúd Grande - Gama Baja</h3>
+                                        <h3>Ataúd Grande - Gama Económica</h3>
                                         <p>Modelo de dimensiones amplias diseñado para brindar mayor espacio y comodidad con acabados esenciales.</p>
                                     </div>
                                     <div>
@@ -1232,7 +1232,7 @@
                     <button class="btn-filtro-urna btn-filtro activo" data-filtro="todos">Todas</button>
                     <button class="btn-filtro-urna btn-filtro" data-filtro="alta">Gama Alta</button>
                     <button class="btn-filtro-urna btn-filtro" data-filtro="media">Gama Media</button>
-                    <button class="btn-filtro-urna btn-filtro" data-filtro="basica">Gama Básica</button>
+                    <button class="btn-filtro-urna btn-filtro" data-filtro="basica">Gama Económica</button>
                     <button class="btn-filtro-urna btn-filtro" data-filtro="infantil">Infantiles</button>
                 </div>
 
@@ -1923,6 +1923,122 @@
                     </div>
 
                 </div>
+
+                <!-- 8.7. CARRUSEL ÚNICO PARA URNAS INFANTILES -->
+                <div id="carrusel-urnas-infantil-wrapper" class="bloque-tres-carruseles-urnas" style="display: none;">
+                    <div class="contenedor-carrusel-fila">
+                        <div class="carrusel-indicadores" id="indicadores-urnas-infantil"></div>
+                        <div class="wrapper-carrusel-3">
+                            <button class="btn-urnas-fila-prev btn-ui-prev">❮</button>
+                            <div class="viewport-carrusel-3">
+                                <div class="track-carrusel-3" id="track-urnas-infantil">
+
+                                    <div class="tarjeta-urna-item" data-categoria="infantil">
+                                        <div class="tarjeta">
+                                            <div class="carrusel-tarjeta">
+                                                <img src="MULTIMEDIA/IMAGENES/URNAS/U01.png" alt="U01" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U01.png">
+                                            </div>
+                                            <h3>U01 infantil | Anaquel 459 IN MDE 22 RADAKEM</h3>
+                                            <p class="info-asesoria">Consultar</p>
+                                            <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$336.40</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="tarjeta-urna-item" data-categoria="infantil">
+                                        <div class="tarjeta">
+                                            <div class="carrusel-tarjeta">
+                                                <img src="MULTIMEDIA/IMAGENES/URNAS/U04.png" alt="U04" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U04.png">
+                                            </div>
+                                            <h3>U04 infantil | 483 IN MAD PINO SOWILO</h3>
+                                            <p class="info-asesoria">Consultar</p>
+                                            <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$417.60</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="tarjeta-urna-item" data-categoria="infantil">
+                                        <div class="tarjeta">
+                                            <div class="carrusel-tarjeta">
+                                                <img src="MULTIMEDIA/IMAGENES/URNAS/U06.png" alt="U06" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U06.png">
+                                            </div>
+                                            <h3>U06 infantil | 416 IN MDE 1 ELIAS</h3>
+                                            <p class="info-asesoria">Consultar</p>
+                                            <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$464.00</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="tarjeta-urna-item" data-categoria="infantil">
+                                        <div class="tarjeta">
+                                            <div class="carrusel-tarjeta">
+                                                <img src="MULTIMEDIA/IMAGENES/URNAS/U09.png" alt="U09" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U09.png">
+                                            </div>
+                                            <h3>U09 infantil | 418 IN MAD 2 ELIAS</h3>
+                                            <p class="info-asesoria">Consultar</p>
+                                            <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$626.40</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="tarjeta-urna-item" data-categoria="infantil">
+                                        <div class="tarjeta">
+                                            <div class="carrusel-tarjeta">
+                                                <img src="MULTIMEDIA/IMAGENES/URNAS/U14.png" alt="U14" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U14.png">
+                                            </div>
+                                            <h3>U14 infantil | 484 IN MDE AT 28 SOWILO</h3>
+                                            <p class="info-asesoria">Consultar</p>
+                                            <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$795.76</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="tarjeta-urna-item" data-categoria="infantil">
+                                        <div class="tarjeta">
+                                            <div class="carrusel-tarjeta">
+                                                <img src="MULTIMEDIA/IMAGENES/URNAS/U18.png" alt="U18" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U18.png">
+                                            </div>
+                                            <h3>U18 infantil | 485 IN MDE AT 83 SOWILO</h3>
+                                            <p class="info-asesoria">Consultar</p>
+                                            <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,095.04</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="tarjeta-urna-item" data-categoria="infantil">
+                                        <div class="tarjeta">
+                                            <div class="carrusel-tarjeta">
+                                                <img src="MULTIMEDIA/IMAGENES/URNAS/U21.png" alt="U21" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U21.png">
+                                            </div>
+                                            <h3>U21 infantil | 489 IN MAD 9 A 11 BORZA</h3>
+                                            <p class="info-asesoria">Consultar</p>
+                                            <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,148.00</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="tarjeta-urna-item" data-categoria="infantil">
+                                        <div class="tarjeta">
+                                            <div class="carrusel-tarjeta">
+                                                <img src="MULTIMEDIA/IMAGENES/URNAS/U22.png" alt="U22" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U22.png">
+                                            </div>
+                                            <h3>U22 infantil | 461 IN MAR 24 RADAKEM</h3>
+                                            <p class="info-asesoria">Consultar</p>
+                                            <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,206.40</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="tarjeta-urna-item" data-categoria="infantil">
+                                        <div class="tarjeta">
+                                            <div class="carrusel-tarjeta">
+                                                <img src="MULTIMEDIA/IMAGENES/URNAS/U23.png" alt="U23" class="carrusel-img" data-galeria="MULTIMEDIA/IMAGENES/URNAS/U23.png">
+                                            </div>
+                                            <h3>U23 infantil | 463 IN MAD 26 RADAKEM</h3>
+                                            <p class="info-asesoria">Consultar</p>
+                                            <a href="contactos.html" class="btn-accion" target="_blank" rel="noopener noreferrer">$1,276.00</a>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <button class="btn-urnas-fila-next btn-ui-next">❯</button>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
 
@@ -2021,7 +2137,7 @@
             
             <!-- 11.3. AVISO INFORMATIVO -->
             <!-- 11.3.1. Indica que el sitio es un proyecto académico y que no representa un portal oficial del IMSS. -->
-            <p style="font-size: 0.82rem; color: #ffffff; max-width: 850px; margin: 0 auto; line-height: 1.4; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 15px;">Proyecto académico y propuesta de desarrollo para prácticas profesionales. No constituye un sitio oficial del Instituto Mexicano del Seguro Social.</p>
+            <p style="font-size: 0.82rem; color: #ffffff; max-width: 850px; margin: 0 auto; line-height: 1.4; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 15px;">Sitio web para consulta de servicios, no constituye un sitio oficial del Instituto Mexicano del Seguro Social.</p>
         </footer>
 
 
